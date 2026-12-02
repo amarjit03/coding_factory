@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coding-task-factory"
+version = "0.1.0"
+description = "Automated Feature-Development Coding Task Factory for Harbor 0.25.x"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "pytest>=8.0",
+    "tiktoken>=0.7",
+]
+
+[project.optional-dependencies]
+full = [
+    "harbor>=0.25.0,<0.26.0",
+    "litellm>=1.60.0",
+    "jinja2>=3.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["factory*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

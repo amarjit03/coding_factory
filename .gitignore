@@ -1,0 +1,22 @@
+# Virtual environments & Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Secrets & local caches
+.env
+.cache/
+.factory_cache/
+.factory_state/
+.factory_tmp/
+
+# OS & IDE files
+.DS_Store
+.vscode/
+.idea/
