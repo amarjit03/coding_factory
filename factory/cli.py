@@ -351,7 +351,7 @@ def _cmd_ui(args: argparse.Namespace) -> int:
     from factory.web_ui import create_app
 
     app = create_app(workspace_root=Path(args.workspace).resolve())
-    print(f"Starting Coding Task Factory Control Room at http://{args.host}:{args.port}", flush=True)
+    print(f"Starting BenchForge Studio at http://{args.host}:{args.port}", flush=True)
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")
     return 0
 

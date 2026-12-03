@@ -1,6 +1,6 @@
-# Automated Coding Task Factory (Track 1)
+# BenchForge — Autonomous Coding Benchmark Factory (Track 1)
 
-End-to-end automated feature-development task factory targeting **`pallets/click` (`v8.5.1`, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)** and producing verified **Harbor `0.25.x`** task packages inside isolated Docker containers.
+**BenchForge** is an end-to-end automated feature-development coding task factory targeting **`pallets/click` (`v8.5.1`, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)**, generating and proving **Harbor `0.25.x`** task packages inside isolated Docker containers — complete with a local **BenchForge Studio** Web UI (`python -m factory ui`).
 
 ## Quick Start
 

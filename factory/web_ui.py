@@ -14,7 +14,8 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, PlainTextResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from factory.analyzer import analyze_repository
@@ -223,9 +224,21 @@ def create_app(workspace_root: Path | str | None = None) -> FastAPI:
     jobs = _JobManager(root)
 
     app = FastAPI(
-        title="Automated Coding Task Factory — Control Room",
-        version="0.1.0",
+        title="BenchForge — Autonomous Coding Benchmark Factory",
+        version="1.0.0",
     )
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+    @app.get("/favicon.svg")
+    def favicon() -> Response:
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
+            '<rect width="24" height="24" rx="6" fill="#09090b"/>'
+            '<path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" fill="#18181b" stroke="#e4e4e7" stroke-width="1.8"/>'
+            '<path d="M8 10.5H16L14.7 13.8H9.3L8 10.5Z" fill="#fafafa"/>'
+            "</svg>"
+        )
+        return Response(content=svg, media_type="image/svg+xml")
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> HTMLResponse:

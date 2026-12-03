@@ -21,7 +21,7 @@ dependencies = [
 include = ["factory*"]
 
 [tool.setuptools.package-data]
-factory = ["templates/*.py", "static/*.html"]
+factory = ["templates/*.py", "static/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

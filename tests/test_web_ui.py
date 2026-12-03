@@ -20,11 +20,15 @@ def test_web_ui_serves_html_and_redacts_secrets(monkeypatch: pytest.MonkeyPatch)
     app = create_app(workspace_root=WORKSPACE)
     client = TestClient(app)
 
-    # 1) HTML Control Room serves cleanly
+    # 1) HTML BenchForge Studio & static assets serve cleanly
     r_home = client.get("/")
     assert r_home.status_code == 200
-    assert "Automated Coding Task Factory" in r_home.text
+    assert "BenchForge" in r_home.text
     assert fake_secret not in r_home.text
+
+    assert client.get("/static/styles.css").status_code == 200
+    assert client.get("/static/app.js").status_code == 200
+    assert client.get("/favicon.svg").status_code == 200
 
     # 2) /api/status returns provider availability booleans, NEVER raw keys
     r_status = client.get("/api/status")
