@@ -3,9 +3,10 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "coding-task-factory"
-version = "0.1.0"
-description = "Automated Feature-Development Coding Task Factory for Harbor 0.25.x"
+name = "benchforge"
+version = "1.0.0"
+description = "BenchForge — Automated Feature-Development Coding Task Factory for Harbor 0.25.x"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
@@ -13,9 +14,13 @@ dependencies = [
     "httpx>=0.27.0",
     "pydantic>=2.7,<3",
     "pytest>=8.0",
+    "rich>=13.7.0",
     "tiktoken>=0.7",
     "uvicorn>=0.30.0",
 ]
+
+[project.scripts]
+benchforge = "factory.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["factory*"]

@@ -42,7 +42,7 @@ coding_factory/
 ├── pyproject.toml               # Python packaging & dependencies (harbor>=0.25.0,<0.26.0)
 ├── .env.example                 # Environment variable template (API keys read strictly from env)
 ├── factory/                     # Deliverable #1: Automated Coding Task Factory source code
-│   ├── cli.py                   # CLI entrypoints: run, doctor, audit, ui, verify-task, mutate-task, ...
+│   ├── cli.py & cli_ui.py       # Installable `benchforge` CLI + Rich terminal tables & live dashboard
 │   ├── orchestrator.py          # End-to-end pipeline, backup-subsystem fallback & mutation hardening
 │   ├── analyzer.py              # Merkle-cached Python AST indexer & Docker p2p baseline harvester
 │   ├── context_engine.py        # Zero-GPU PageRank RepoMap, BM25, AST Symbol Zoom & PromptBudgeter
@@ -66,11 +66,13 @@ coding_factory/
 │   ├── factory_summary.json
 │   └── task_01/ .. task_05/
 ├── tests/                       # Automated unit, context-engine, Web UI, and compliance test suite
-├── docs/                        # Supporting research & engineering notes
+├── docs/                        # Supporting technical deep-dives, diagrams & engineering notes
+│   ├── CODEBASE_CONTEXT_STORAGE.md
 │   ├── CONTEXT_OPTIMIZATION_RESEARCH.md
 │   ├── BUILD_PLAN.md
 │   ├── PRODUCT_SHOWCASE_PLAN.md
-│   └── PROJECT_PLAN.md
+│   ├── PROJECT_PLAN.md
+│   └── diagrams/                # Native SVG architecture & context-storage diagrams
 └── .github/workflows/ci.yml     # Automated CI: pytest, JS syntax check, compliance audit & secret scan
 ```
 
@@ -107,21 +109,27 @@ export GEMINI_API_KEY="<your-gemini-api-key>"
 *(Or copy `.env.example` to `.env` — `.env` is gitignored and never packaged.)*
 
 ### 5. Quick Judge Verification (3 Commands)
+After `pip install -e .`, the **`benchforge`** CLI binary is installed on your `PATH` *(every command also works identically as `python -m factory <cmd>`)*.
+
 ```bash
 # 1. Verify Docker, Harbor 0.25.x, Git, Python, clean repo, and API key
-python -m factory doctor --repo .cache/click
+benchforge doctor --repo .cache/click
 
 # 2. Independently audit all 5 submitted task packages & logs against Track 1 rules
-python -m factory audit --repo .cache/click
+benchforge audit --repo .cache/click
 
-# 3. Run the automated unit & compliance test suite
+# 3. Inspect any generated task (spec, diff, tests, audit, mutants) directly in terminal
+benchforge list
+benchforge inspect task_01 --spec --diff --mutants
+
+# 4. Run the automated unit, CLI & compliance test suite
 pytest -v
 ```
 
 ### 6. Reproduce the Full Pipeline End-to-End (Single Command)
 To test a clean fresh run without overwriting the submitted `tasks/` directory:
 ```bash
-python -m factory run \
+benchforge run \
   --repo .cache/click \
   --base-commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \
   --num-tasks 5 \
@@ -129,27 +137,34 @@ python -m factory run \
   --logs-dir /tmp/benchforge_repro/validation_logs \
   --report-path /tmp/benchforge_repro/VALIDATION_REPORT.md
 ```
-> Add `--offline-bundle` if Docker build containers do not have outbound GitHub access.
+> Add `--offline-bundle` if Docker build containers do not have outbound GitHub access, or `--plain` for plain non-live logs.
 
 ### 7. Launch Local BenchForge Studio Web UI (Optional Interactive Inspector)
 ```bash
-python -m factory ui --host 127.0.0.1 --port 8080
+benchforge ui --host 127.0.0.1 --port 8080
 ```
 Open **http://127.0.0.1:8080** to visually explore all 5 tasks, diffs, Spec-to-Test audits, Mutation Lab scores, Context Engine benchmarks, and live SSE pipeline logs.
 
 ---
 
-## Full CLI Reference
+## Full CLI Reference (`benchforge` / `python -m factory`)
+
+All commands support global flags `--no-color`, `-q/--quiet`, `-v/--verbose`, and `--json` (for CI/scripting).
 
 | Command | Purpose |
 |---|---|
-| `python -m factory doctor [--repo <path>]` | Preflight check for Python, Git, Docker, Harbor `0.25.x`, disk space, clean repo, and API key. |
-| `python -m factory run --repo <path> ...` | Run the full end-to-end automated task factory pipeline. |
-| `python -m factory audit [--repo <path>]` | Audit generated Harbor task packages & logs against every Track 1 acceptance rule. |
-| `python -m factory ui --port 8080` | Launch local BenchForge Studio Web UI (`http://127.0.0.1:8080`). |
-| `python -m factory verify-task tasks/task_01` | Run Harbor `nop` + `oracle` checks on a single task package. |
-| `python -m factory mutate-task tasks/task_01 --repo <path>` | Run surgical AST mutation testing on a single task package. |
-| `python -m factory analyze --repo <path> --harvest-p2p` | Run Merkle-cached AST indexing and harvest Docker-verified `pass_to_pass.json`. |
-| `python -m factory benchmark-context --repo <path>` | Benchmark VS Code/Aider/Cursor zero-GPU token compression savings. |
-| `python -m factory smoke-sandbox --repo <path>` | Verify Docker + Harbor `0.25.x` (`nop=0.0`, `oracle=1.0`, AST mutation kill) with zero LLM API calls. |
-| `python -m factory report --summary-json validation_logs/factory_summary.json` | Regenerate `VALIDATION_REPORT.md` from saved telemetry. |
+| `benchforge init` | Interactive onboarding wizard: configures `.env` (`chmod 600`) and clones pinned `pallets/click`. |
+| `benchforge doctor [--repo <path>]` | Preflight check for Python, Git, Docker, Harbor `0.25.x`, disk space, clean repo, and API key. |
+| `benchforge run --repo <path> ...` | Run the full end-to-end automated task factory pipeline with Rich live terminal dashboard. |
+| `benchforge list` | Rich summary table of all generated Harbor tasks (`nop`, `oracle`, `f2p/p2p`, mutation kills). |
+| `benchforge inspect <task_id> [--spec\|--diff\|--tests\|--audit\|--mutants]` | Syntax-highlighted terminal inspector for any task package. |
+| `benchforge verify <task_id \| --all>` | Run Harbor `nop` + `oracle` checks on one task or all tasks (alias: `verify-task`). |
+| `benchforge mutate <task_id> --repo <path>` | Run surgical AST mutation testing on a single task (alias: `mutate-task`). |
+| `benchforge audit [--repo <path>]` | Audit generated Harbor task packages & logs against every Track 1 acceptance rule. |
+| `benchforge analyze --repo <path> --harvest-p2p` | Run Merkle-cached AST indexing and harvest Docker-verified `pass_to_pass.json`. |
+| `benchforge benchmark-context --repo <path>` | Benchmark VS Code/Aider/Cursor zero-GPU token compression savings. |
+| `benchforge smoke-sandbox --repo <path>` | Verify Docker + Harbor `0.25.x` (`nop=0.0`, `oracle=1.0`, AST mutation kill) with zero LLM API calls. |
+| `benchforge report --summary-json validation_logs/factory_summary.json` | Regenerate portable `VALIDATION_REPORT.md` from saved telemetry. |
+| `benchforge bundle --out benchforge-submission.tar.gz` | Audit, secret-scan, and package a clean judge-ready `.tar.gz` submission archive. |
+| `benchforge completion bash\|zsh\|fish` | Emit shell tab-completion script (`eval "$(benchforge completion bash)"`). |
+| `benchforge ui --port 8080` | Launch local BenchForge Studio Web UI (`http://127.0.0.1:8080`). |

@@ -5,6 +5,7 @@ from __future__ import annotations
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any, Callable
 
 from factory.analyzer import analyze_repository, harvest_pass_to_pass_in_docker
 from factory.auditor import audit_cross_task_diversity, extract_modified_symbols_from_patch
@@ -203,8 +204,18 @@ def _harden_task_if_survivors(
         return telemetry
 
 
-def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
+def run_factory_pipeline(
+    config: FactoryConfig,
+    on_event: Callable[[dict[str, Any]], None] | None = None,
+) -> FactoryRunSummary:
     """Execute the full automated pipeline from clean repo -> verified & mutated Harbor tasks -> report."""
+    def _emit(payload: dict[str, Any]) -> None:
+        if on_event is not None:
+            try:
+                on_event(payload)
+            except Exception:
+                pass
+
     t_start = time.perf_counter()
     config.cache_dir.mkdir(parents=True, exist_ok=True)
     config.state_dir.mkdir(parents=True, exist_ok=True)
@@ -218,6 +229,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
     counter = TokenCounter()
     llm = LLMClient(config=config, token_counter=counter, enable_cache=True)
 
+    _emit({"type": "stage", "message": f"[1/6] Indexing AST for {config.repo_path.name} @ {resolved_commit[:12]}"})
     print(f"[1/6] Analyzing repository {config.repo_path} @ {resolved_commit[:12]}...", flush=True)
     repo_map = analyze_repository(
         repo_path=config.repo_path,
@@ -234,6 +246,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
         flush=True,
     )
 
+    _emit({"type": "stage", "message": "[2/6] Harvesting Docker baseline pass_to_pass pytest suite"})
     print("[2/6] Harvesting Docker-verified baseline pass_to_pass pytest suite...", flush=True)
     pass_to_pass = harvest_pass_to_pass_in_docker(
         base_commit=resolved_commit,
@@ -249,6 +262,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
     primary_subsystems = all_subsystems[: config.num_tasks]
     backup_subsystems = list(all_subsystems[config.num_tasks :])
 
+    _emit({"type": "stage", "message": f"[3/6] Partitioned {config.num_tasks} disjoint subsystems (+{len(backup_subsystems)} backup)"})
     print(
         f"[3/6] Partitioning into {config.num_tasks} disjoint subsystems "
         f"(+{len(backup_subsystems)} backup slots) and ideating novel features...",
@@ -261,6 +275,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
     task_telemetries: list[TaskTelemetry] = []
     diversity_entries: list[TaskDiversityEntry] = []
 
+    _emit({"type": "stage", "message": "[4/6] Generating specs, tests, worktree patches & verifying in Harbor"})
     print("[4/6] Generating specs, tests, worktree patches, and verifying via Harbor self-healing loop...", flush=True)
     for idx, primary_sub in enumerate(primary_subsystems, start=1):
         task_id = f"task_{idx:02d}"
@@ -325,12 +340,14 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
 
         for sub_idx, subsystem in enumerate(candidate_subsystems):
             if sub_idx > 0:
+                _emit({"type": "task_update", "task_id": task_id, "subsystem": subsystem.slug, "stage": "Backup Fallback", "status": "RETRY", "note": f"Falling back to {subsystem.display_name}"})
                 print(
                     f"  -> [{task_id}] Falling back to disjoint backup subsystem '{subsystem.display_name}'...",
                     flush=True,
                 )
             max_rounds = 3 if config.allow_proposal_fallback else 1
             for prop_round in range(1, max_rounds + 1):
+                _emit({"type": "task_update", "task_id": task_id, "subsystem": subsystem.slug, "stage": f"Ideate (r{prop_round})", "status": "RUNNING"})
                 print(
                     f"  -> [{task_id}] Ideating for subsystem '{subsystem.display_name}' (round {prop_round})...",
                     flush=True,
@@ -352,6 +369,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
                         flush=True,
                     )
 
+                    _emit({"type": "task_update", "task_id": task_id, "stage": "Spec + Tests + Patch", "note": proposal.title})
                     print(
                         f"  -> [{task_id}] Generating instruction.md, test_feature.py, audit, and worktree patch...",
                         flush=True,
@@ -365,6 +383,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
                         max_prompt_tokens=config.max_prompt_tokens,
                     )
 
+                    _emit({"type": "task_update", "task_id": task_id, "stage": "Harbor nop + oracle"})
                     print(
                         f"  -> [{task_id}] Running Harbor nop + oracle verification (max {config.max_retries} retries)...",
                         flush=True,
@@ -387,10 +406,19 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
                     final_proposal = healed_artifacts.proposal
                     chosen_subsystem = subsystem
                 except Exception as round_exc:
+                    _emit({"type": "task_update", "task_id": task_id, "stage": f"Retry (r{prop_round})", "status": "RETRY", "note": str(round_exc)[:90]})
                     print(f"     ERROR in {task_id} ({subsystem.slug} round {prop_round}): {round_exc}", flush=True)
                     continue
 
                 if telemetry.accepted:
+                    _emit({
+                        "type": "task_update",
+                        "task_id": task_id,
+                        "stage": "Verified",
+                        "nop": f"{telemetry.final_nop_reward:.1f}" if telemetry.final_nop_reward is not None else "null",
+                        "oracle": f"{telemetry.final_oracle_reward:.1f}" if telemetry.final_oracle_reward is not None else "null",
+                        "status": "ACCEPTED",
+                    })
                     print(
                         f"     ACCEPTED {task_id}: nop={telemetry.final_nop_reward}, "
                         f"oracle={telemetry.final_oracle_reward}, retries={telemetry.retries_used}",
@@ -400,6 +428,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
                         backup_subsystems = [b for b in backup_subsystems if b.slug != subsystem.slug]
                     break
                 else:
+                    _emit({"type": "task_update", "task_id": task_id, "stage": f"Verify Failed (r{prop_round})", "status": "RETRY"})
                     print(
                         f"     FAILED {task_id} ({subsystem.slug} round {prop_round}): "
                         f"nop={telemetry.final_nop_reward}, oracle={telemetry.final_oracle_reward}",
@@ -450,6 +479,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
 
         # Step 5: Automated Mutation Testing on accepted tasks
         if final_telemetry.accepted and config.mutants_per_task > 0:
+            _emit({"type": "task_update", "task_id": task_id, "stage": f"Mutating ({config.mutants_per_task})"})
             print(f"  -> [{task_id}] Running automated mutation suite ({config.mutants_per_task} mutants)...", flush=True)
             mut_results = run_mutation_suite_for_task(
                 task_id=task_id,
@@ -465,6 +495,7 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
             print(f"     Mutations killed: {killed}/{len(mut_results)}", flush=True)
             final_telemetry = final_telemetry.model_copy(update={"mutants": mut_results})
             if killed < len(mut_results) and config.enable_test_hardening:
+                _emit({"type": "task_update", "task_id": task_id, "stage": "Hardening tests"})
                 final_telemetry = _harden_task_if_survivors(
                     task_id=task_id,
                     task_dir=task_dir,
@@ -478,6 +509,8 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
                     llm=llm,
                     config=config,
                 )
+            final_k = sum(1 for m in final_telemetry.mutants if m.status == "KILLED")
+            _emit({"type": "task_update", "task_id": task_id, "stage": "Done", "mutants": f"{final_k}/{len(final_telemetry.mutants)}", "status": "ACCEPTED"})
 
         (task_logs / "telemetry.json").write_text(final_telemetry.model_dump_json(indent=2), encoding="utf-8")
         task_telemetries.append(final_telemetry)

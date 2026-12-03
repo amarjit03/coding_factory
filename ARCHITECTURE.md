@@ -21,6 +21,8 @@
 
 ![Under the Hood — Zero-GPU Context & Token Optimization Engine](docs/diagrams/02_context_engine.svg)
 
+> For the complete storage schema (SQLite Merkle AST cache, `RepoMap` JSON structure, PageRank weights, BM25 parameters, and live `pallets/click` compression benchmarks), see [`docs/CODEBASE_CONTEXT_STORAGE.md`](docs/CODEBASE_CONTEXT_STORAGE.md).
+
 ### 2.2 Clean Git Isolation (`factory/worktree.py`)
 All AST analysis, oracle patch generation, `git apply --check` validation, local smoke tests, and mutation diff generation execute inside ephemeral `git worktree add --detach` directories managed by `DisposableWorktree` (`try/finally` cleanup with `git worktree remove --force` + `git worktree prune`). The supplied base clone is verified clean (`git status --porcelain == ""`) before and after every run.
 
