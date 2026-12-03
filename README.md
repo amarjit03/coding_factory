@@ -1,28 +1,87 @@
-# BenchForge — Autonomous Coding Benchmark Factory (Track 1)
+# BenchForge — Automated Coding Task Factory (Track 1)
 
-**BenchForge** is an end-to-end automated feature-development coding task factory built for the **Innodata AI Hackathon (Track 1)**. Given a clean local clone of **`pallets/click` (`v8.5.1`, `BSD-3-Clause`, base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)**, it autonomously analyzes the codebase, ideates **5 substantively distinct feature tasks**, packages each into **Harbor `0.25.x`**, proves `nop = 0.0` and `oracle = 1.0` across all `2,434` baseline regression tests inside isolated Docker containers, runs surgical AST mutation testing (`92.9%` kill rate), and generates `VALIDATION_REPORT.md` — plus a local **BenchForge Studio** Web UI (`python -m factory ui`).
+**Innodata AI Hackathon — Track 1 Submission**  
+**Target Starter Repository:** `pallets/click` (`v8.5.1`, License: `BSD-3-Clause`, Pinned Base Commit: `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)  
+**Evaluation Harness:** Harbor CLI `0.25.x` (`harbor 0.25.0`) inside isolated Docker containers
+
+**BenchForge** is an end-to-end automated feature-development coding task factory — not hand-crafted tasks. Given a clean local Git clone of `pallets/click` at a passing commit, it autonomously indexes the repository via Merkle-cached Python AST analysis, ideates **5 substantively distinct feature tasks** across disjoint subsystems, generates leak-free specifications (`instruction.md`), Spec-to-Test audited `pytest` suites, and clean Git worktree patches, verifies **`nop = 0.0`** and **`oracle = 1.0`** across all **`2,434` baseline regression tests** inside Docker via Harbor, proves test strength via surgical AST mutation testing (**`92.9%` kill rate**), and compiles `VALIDATION_REPORT.md` — plus a local **BenchForge Studio** Web UI (`python -m factory ui`).
 
 ---
 
-## Submission Deliverables Map
+## Verified Acceptance Metrics
 
-| Deliverable | Path | Status |
+| Evaluation Criterion | Target Standard | BenchForge Result |
 |---|---|---|
-| **1. Runnable Source Code** | `factory/`, `tests/`, `pyproject.toml`, `.env.example` | Verified (`pytest` passes, `0` secrets tracked) |
-| **2. 5 Harbor `0.25.x` Task Packages** | `tasks/task_01` – `tasks/task_05` | All 5 verified (`nop = 0.0`, `oracle = 1.0`, `0` AST overlap) |
-| **3. Validation Evidence & Raw Logs** | [VALIDATION_REPORT.md](VALIDATION_REPORT.md), `validation_logs/` | Raw Harbor `nop`, `oracle`, retry, and mutant logs (`13/14` = `92.9%` kill rate) |
-| **4. Technical Explanation** | [ARCHITECTURE.md](ARCHITECTURE.md) | Full architecture, assumptions, diversity strategy, declared models & tools |
+| **Baseline (`nop`) Check** | `reward = 0.0` on all 5 tasks | **5/5 PASS** (`0.0` on `task_01`–`task_05`) |
+| **Oracle (`oracle`) Check** | `reward = 1.0` on all 5 tasks | **5/5 PASS** (`1.0` across all `2,434` `p2p` tests) |
+| **Environment Stability** | Zero `null` rewards or Harbor/Docker crashes | **0 `null` rewards** |
+| **Mutation Kill Rate** | `>= 90%` mutants score `< 1.0` under `oracle` | **`13/14` (`92.9%`)** |
+| **Task Diversity & Novelty** | 5 distinct subsystems, zero overlapping core edits | **5/5 disjoint files**, **`0` file / `0` AST symbol overlaps** |
+| **Manual Fixes Applied** | Fully automated pipeline | **`0` manual fixes** |
 
 ---
 
-## Quick Start (Reproducing End-to-End on a Clean Docker Host)
+## Hackathon Deliverables Guide (For Judges)
+
+| # | Official Deliverable | Where to Inspect | Summary |
+|---|---|---|---|
+| **1** | **Runnable Source Code** | [`factory/`](factory/), [`tests/`](tests/), [`pyproject.toml`](pyproject.toml), [`.env.example`](.env.example) | Clean Python CLI (`python -m factory ...`), `20/20` unit & compliance tests, GitHub Actions CI, zero secrets tracked. |
+| **2** | **Sample Outputs (5 Tasks)** | [`tasks/`](tasks/) ([`tasks/README.md`](tasks/README.md)) | 5 complete Harbor `0.25.x` packages (`task_01`–`task_05`) pinned to `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` with `repository`, `license`, `fail_to_pass.json`, `pass_to_pass.json`, `Dockerfile`, and `patch.diff`. |
+| **3** | **Validation Evidence** | [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md), [`validation_logs/`](validation_logs/) ([`validation_logs/README.md`](validation_logs/README.md)) | Exact Harbor `nop`/`oracle` logs, diversity matrix, Spec-to-Test audits, AST mutation results (`92.9%`), preserved pre-fallback failure logs, and `0` manual fixes. |
+| **4** | **Technical Explanation** | [`ARCHITECTURE.md`](ARCHITECTURE.md) | System architecture, zero-GPU token optimization, task variation & novelty gate, self-healing loop, core assumptions, and full declaration of all models, AI coding assistants, and reused components. |
+
+---
+
+## Repository Structure
+
+```text
+coding_factory/
+├── README.md                    # Setup, reproduction commands, and judge navigation guide
+├── ARCHITECTURE.md              # Deliverable #4: Technical architecture & declared models/tools
+├── VALIDATION_REPORT.md         # Deliverable #3: Full validation report & reproducible Harbor commands
+├── pyproject.toml               # Python packaging & dependencies (harbor>=0.25.0,<0.26.0)
+├── .env.example                 # Environment variable template (API keys read strictly from env)
+├── factory/                     # Deliverable #1: Automated Coding Task Factory source code
+│   ├── cli.py                   # CLI entrypoints: run, doctor, audit, ui, verify-task, mutate-task, ...
+│   ├── orchestrator.py          # End-to-end pipeline, backup-subsystem fallback & mutation hardening
+│   ├── analyzer.py              # Merkle-cached Python AST indexer & Docker p2p baseline harvester
+│   ├── context_engine.py        # Zero-GPU PageRank RepoMap, BM25, AST Symbol Zoom & PromptBudgeter
+│   ├── ideator.py               # 5 disjoint subsystems + backup slots + AST/antonym/git novelty gate
+│   ├── generator.py             # Spec-first generation, local NOP pre-check, search-replace worktree patching
+│   ├── auditor.py               # Leakage audit, verbatim Spec-to-Test audit, cross-task AST overlap check
+│   ├── packager.py              # Harbor 0.25.x (schema 1.4) packager & validator
+│   ├── verifier.py              # Harbor CLI runner & 3-retry failure-classified self-healing loop
+│   ├── mutator.py               # Surgical diff-targeted Python AST mutator & Harbor oracle runner
+│   ├── compliance.py            # Preflight diagnostics (`doctor`) & Track 1 compliance auditor (`audit`)
+│   ├── reporter.py              # Portable VALIDATION_REPORT.md renderer
+│   ├── llm.py                   # Provider-agnostic REST client (Gemini, Groq, OpenAI, Anthropic, OpenRouter)
+│   ├── worktree.py              # Ephemeral DisposableWorktree manager (keeps base repo 100% clean)
+│   ├── web_ui.py & static/      # Local BenchForge Studio Web UI (FastAPI + SSE)
+│   └── templates/grade.py       # Subprocess-isolated Harbor reward grader (zero null crashes)
+├── tasks/                       # Deliverable #2: 5 Harbor 0.25.x verified task packages
+│   ├── README.md                # Index of task_01..task_05 + Harbor verification commands
+│   └── task_01/ .. task_05/
+├── validation_logs/             # Deliverable #3: Raw Harbor nop, oracle, retry, and mutation logs
+│   ├── README.md                # Raw log guide & one-liner reward verification commands
+│   ├── factory_summary.json
+│   └── task_01/ .. task_05/
+├── tests/                       # Automated unit, context-engine, Web UI, and compliance test suite
+├── docs/                        # Supporting research & engineering notes
+│   ├── CONTEXT_OPTIMIZATION_RESEARCH.md
+│   ├── BUILD_PLAN.md
+│   ├── PRODUCT_SHOWCASE_PLAN.md
+│   └── PROJECT_PLAN.md
+└── .github/workflows/ci.yml     # Automated CI: pytest, JS syntax check, compliance audit & secret scan
+```
+
+---
+
+## Setup & Execution Instructions (Clean Docker Host)
 
 ### 1. Prerequisites
-- Python `3.11+`
-- Docker Engine running and accessible without `sudo`
-- Git
-- Harbor CLI `0.25.x` (installed automatically by `pip install -e .` via `harbor>=0.25.0,<0.26.0`)
-- An LLM API key exported as an environment variable (`GEMINI_API_KEY` recommended; also supports `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`)
+- Linux host with **Python `3.11+`**, **Git**, and **Docker Engine** (running and accessible without `sudo`)
+- **Harbor CLI `0.25.x`** (installed automatically via `pip install -e .`)
+- An LLM API key exported in your environment (`GEMINI_API_KEY` recommended; also supports `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`)
 
 ### 2. Install
 ```bash
@@ -32,73 +91,65 @@ pip install --upgrade pip
 pip install -e .
 ```
 
-### 3. Configure Environment
-Export your API key directly in the shell or copy `.env.example` to `.env` (gitignored; keys are read strictly from environment variables):
-```bash
-cp .env.example .env
-# Recommended proven configuration:
-export FACTORY_LLM_PROVIDER=gemini
-export FACTORY_LLM_MODEL=gemini-3.1-flash-lite
-export GEMINI_API_KEY="<your-gemini-api-key>"
-```
-
-### 4. Supply or Clone `pallets/click` at the Pinned Commit (`v8.5.1`)
-You can pass **any** clean local clone of `pallets/click` via `--repo <path>`, or clone it into `.cache/click`:
+### 3. Clone (or Point to) Clean `pallets/click` at Pinned Commit (`v8.5.1`)
 ```bash
 git clone https://github.com/pallets/click.git .cache/click
 git -C .cache/click checkout --detach cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
 ```
+*(Judges can supply any existing clean local clone path via `--repo /path/to/click`.)*
 
-### 5. Run Preflight Check (`doctor`)
-Verify Docker, Harbor `0.25.x`, Git, Python, disk space, clean target clone, and API key availability:
+### 4. Configure API Key (Environment Variables Only)
 ```bash
+export FACTORY_LLM_PROVIDER=gemini
+export FACTORY_LLM_MODEL=gemini-3.1-flash-lite
+export GEMINI_API_KEY="<your-gemini-api-key>"
+```
+*(Or copy `.env.example` to `.env` — `.env` is gitignored and never packaged.)*
+
+### 5. Quick Judge Verification (3 Commands)
+```bash
+# 1. Verify Docker, Harbor 0.25.x, Git, Python, clean repo, and API key
 python -m factory doctor --repo .cache/click
+
+# 2. Independently audit all 5 submitted task packages & logs against Track 1 rules
+python -m factory audit --repo .cache/click
+
+# 3. Run the automated unit & compliance test suite
+pytest -v
 ```
 
-### 6. Run the Full Factory Pipeline (Single Command)
+### 6. Reproduce the Full Pipeline End-to-End (Single Command)
+To test a clean fresh run without overwriting the submitted `tasks/` directory:
 ```bash
 python -m factory run \
   --repo .cache/click \
   --base-commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \
   --num-tasks 5 \
-  --output-dir tasks \
-  --logs-dir validation_logs \
-  --report-path VALIDATION_REPORT.md
+  --output-dir /tmp/benchforge_repro/tasks \
+  --logs-dir /tmp/benchforge_repro/validation_logs \
+  --report-path /tmp/benchforge_repro/VALIDATION_REPORT.md
 ```
-> Pass `--offline-bundle` if Docker build containers do not have outbound GitHub access (bundles the local clone directly into each task's Docker build context).
+> Add `--offline-bundle` if Docker build containers do not have outbound GitHub access.
 
-### 7. Independently Audit Generated Packages (`audit`)
-Verify all 5 generated task packages against every Harbor `0.25.x` and Track 1 acceptance rule (schema, `base_commit`, `repository`, `license`, zero leakage, offline/security scope, zero AST overlap, verified `nop=0.0`/`oracle=1.0`, and `>= 90%` mutation kill rate):
+### 7. Launch Local BenchForge Studio Web UI (Optional Interactive Inspector)
 ```bash
-python -m factory audit --repo .cache/click
+python -m factory ui --host 127.0.0.1 --port 8080
 ```
+Open **http://127.0.0.1:8080** to visually explore all 5 tasks, diffs, Spec-to-Test audits, Mutation Lab scores, Context Engine benchmarks, and live SSE pipeline logs.
 
 ---
 
-## CLI Subcommands
+## Full CLI Reference
 
-| Command | Description |
+| Command | Purpose |
 |---|---|
-| `python -m factory doctor [--repo <path>]` | Preflight check for Python, Git, Docker, Harbor `0.25.x`, disk space, repo cleanliness, and API keys. |
-| `python -m factory run --repo <path> ...` | Run the complete end-to-end automated task factory pipeline. |
-| `python -m factory audit [--repo <path>]` | Independently audit all generated Harbor task folders & validation logs against Track 1 criteria. |
-| `python -m factory ui --port 8080` | Launch **BenchForge Studio** (`http://127.0.0.1:8080`) with live SSE logs, diff viewer, Spec-to-Test audit, Mutation Lab, and Context Engine benchmark. |
-| `python -m factory analyze --repo <path> --harvest-p2p` | Run Merkle-cached AST indexing and harvest Docker-verified `pass_to_pass.json`. |
-| `python -m factory benchmark-context --repo <path>` | Benchmark VS Code/Aider/Cursor token savings (PageRank RepoMap, AST Zoom, PromptBudgeter). |
-| `python -m factory smoke-sandbox --repo <path>` | Verify Docker + Harbor `0.25.x` (`nop=0.0`, `oracle=1.0`, AST mutation kill) with zero LLM API calls. |
+| `python -m factory doctor [--repo <path>]` | Preflight check for Python, Git, Docker, Harbor `0.25.x`, disk space, clean repo, and API key. |
+| `python -m factory run --repo <path> ...` | Run the full end-to-end automated task factory pipeline. |
+| `python -m factory audit [--repo <path>]` | Audit generated Harbor task packages & logs against every Track 1 acceptance rule. |
+| `python -m factory ui --port 8080` | Launch local BenchForge Studio Web UI (`http://127.0.0.1:8080`). |
 | `python -m factory verify-task tasks/task_01` | Run Harbor `nop` + `oracle` checks on a single task package. |
-| `python -m factory mutate-task tasks/task_01 --repo <path>` | Run the automated AST mutation testing suite on a single task package. |
+| `python -m factory mutate-task tasks/task_01 --repo <path>` | Run surgical AST mutation testing on a single task package. |
+| `python -m factory analyze --repo <path> --harvest-p2p` | Run Merkle-cached AST indexing and harvest Docker-verified `pass_to_pass.json`. |
+| `python -m factory benchmark-context --repo <path>` | Benchmark VS Code/Aider/Cursor zero-GPU token compression savings. |
+| `python -m factory smoke-sandbox --repo <path>` | Verify Docker + Harbor `0.25.x` (`nop=0.0`, `oracle=1.0`, AST mutation kill) with zero LLM API calls. |
 | `python -m factory report --summary-json validation_logs/factory_summary.json` | Regenerate `VALIDATION_REPORT.md` from saved telemetry. |
-
----
-
-## Running Factory Unit Tests
-```bash
-pytest -v
-```
-
-## Documentation
-- [VALIDATION_REPORT.md](VALIDATION_REPORT.md) — Verified Harbor `nop`/`oracle` results, diversity matrix, Spec-to-Test audit, mutation testing (`92.9%`), failure cases, and reproducible Harbor commands.
-- [ARCHITECTURE.md](ARCHITECTURE.md) — System architecture, core assumptions, task variation strategy, and full declaration of models, AI assistants, and reused components.
-- [CONTEXT_OPTIMIZATION_RESEARCH.md](CONTEXT_OPTIMIZATION_RESEARCH.md) — Zero-GPU token optimization benchmarks implemented in `factory/context_engine.py`.
-- [BUILD_PLAN.md](BUILD_PLAN.md) — Detailed technical blueprint and execution milestones.

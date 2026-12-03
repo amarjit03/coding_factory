@@ -81,3 +81,29 @@ def test_validation_report_uses_portable_paths_and_documents_failure_cases() -> 
     assert "Failure Cases, Automated Recovery & Manual Fixes" in md
     assert "Manual Fixes to Generated Task Packages:" in md
     assert "BSD-3-Clause" in md
+
+
+def test_gemini_uses_header_not_url_query_key() -> None:
+    llm_src = (WORKSPACE / "factory" / "llm.py").read_text(encoding="utf-8")
+    assert "x-goog-api-key" in llm_src
+    assert "?key={api_key}" not in llm_src
+
+
+def test_local_nop_leak_precheck_detects_baseline_passing_test() -> None:
+    from factory.config import DEFAULT_BASE_COMMIT
+    from factory.generator import _find_local_nop_leaks
+
+    repo = WORKSPACE / ".cache" / "click"
+    if not repo.exists():
+        return
+    sample_tests = (
+        "import click\n"
+        "def test_leaking_baseline():\n"
+        "    assert click.style('ok') is not None\n"
+        "def test_properly_failing():\n"
+        "    from click.types import NonExistentBrandNewType\n"
+        "    assert NonExistentBrandNewType is not None\n"
+    )
+    leaks = _find_local_nop_leaks(repo, DEFAULT_BASE_COMMIT, sample_tests)
+    assert leaks == ["test_feature.py::test_leaking_baseline"]
+

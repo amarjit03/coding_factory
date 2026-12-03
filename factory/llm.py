@@ -259,6 +259,8 @@ class LLMClient:
                     if status == 429 and (
                         "tokens per day" in low_body
                         or "requests per day" in low_body
+                        or "requestsperday" in low_body
+                        or "per day" in low_body
                         or "(tpd)" in low_body
                         or "(rpd)" in low_body
                     ):
@@ -283,7 +285,8 @@ class LLMClient:
                 last_err = exc
                 time.sleep(min(30.0, 2.0 * attempt))
 
-        raise LLMError(f"LLM request failed after retries: {last_err}")
+        sanitized_err = re.sub(r"([?&]key=)[^&\s'\"]+", r"\1***REDACTED***", str(last_err))
+        raise LLMError(f"LLM request failed after retries: {sanitized_err}")
 
     def complete_structured(
         self,
@@ -441,7 +444,11 @@ class LLMClient:
         json_mode: bool,
     ) -> tuple[str, int, int]:
         model = self.config.llm_model
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        headers = {
+            "x-goog-api-key": api_key,
+            "Content-Type": "application/json",
+        }
         gen_cfg: dict = {
             "temperature": temperature,
             "maxOutputTokens": max(max_tokens, 4096),
@@ -455,7 +462,7 @@ class LLMClient:
             "generationConfig": gen_cfg,
         }
         with httpx.Client(timeout=120.0) as client:
-            resp = client.post(url, json=body)
+            resp = client.post(url, headers=headers, json=body)
             resp.raise_for_status()
             data = resp.json()
 

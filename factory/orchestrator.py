@@ -314,10 +314,10 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
                 )
                 continue
 
-        # Try primary subsystem first (up to 3 rounds), then seamlessly try a disjoint backup subsystem if needed
+        # Try primary subsystem first (up to 3 rounds), then seamlessly try unused disjoint backup subsystems
         candidate_subsystems: list[SubsystemSpec] = [primary_sub]
         if config.allow_proposal_fallback and backup_subsystems:
-            candidate_subsystems.append(backup_subsystems[0])
+            candidate_subsystems.extend(backup_subsystems)
 
         final_telemetry: TaskTelemetry | None = None
         final_proposal: FeatureProposal | None = None
@@ -396,8 +396,8 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
                         f"oracle={telemetry.final_oracle_reward}, retries={telemetry.retries_used}",
                         flush=True,
                     )
-                    if sub_idx > 0 and backup_subsystems and backup_subsystems[0].slug == subsystem.slug:
-                        backup_subsystems.pop(0)
+                    if sub_idx > 0:
+                        backup_subsystems = [b for b in backup_subsystems if b.slug != subsystem.slug]
                     break
                 else:
                     print(
@@ -409,17 +409,18 @@ def run_factory_pipeline(config: FactoryConfig) -> FactoryRunSummary:
             if final_telemetry is not None and final_telemetry.accepted:
                 break
 
-        if final_telemetry is None or final_proposal is None:
-            # Record failed task telemetry cleanly without aborting remaining tasks
-            final_telemetry = TaskTelemetry(
-                task_id=task_id,
-                task_dir=str(task_dir),
-                subsystem_slug=primary_sub.slug,
-                subsystem_name=primary_sub.display_name,
-                title=f"Failed to generate {primary_sub.display_name}",
-                accepted=False,
-                p2p_count=len(pass_to_pass),
-            )
+        if final_telemetry is None or final_proposal is None or not final_telemetry.accepted:
+            # Record failed task telemetry cleanly without polluting accepted_proposals / used_files
+            if final_telemetry is None:
+                final_telemetry = TaskTelemetry(
+                    task_id=task_id,
+                    task_dir=str(task_dir),
+                    subsystem_slug=primary_sub.slug,
+                    subsystem_name=primary_sub.display_name,
+                    title=f"Failed to generate {primary_sub.display_name}",
+                    accepted=False,
+                    p2p_count=len(pass_to_pass),
+                )
             task_logs.mkdir(parents=True, exist_ok=True)
             (task_logs / "telemetry.json").write_text(final_telemetry.model_dump_json(indent=2), encoding="utf-8")
             task_telemetries.append(final_telemetry)

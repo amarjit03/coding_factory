@@ -246,6 +246,37 @@ def _run_local_smoke_test(
         return proc.returncode == 0, combined
 
 
+def _find_local_nop_leaks(
+    repo_path: Path | str,
+    base_commit: str,
+    test_feature_py: str,
+    python_bin: str | None = None,
+) -> list[str]:
+    """Run test_feature.py against unpatched base Click (~0.3s) and return any tests that PASS (NOP leaks)."""
+    py = python_bin or sys.executable
+    with DisposableWorktree(repo_path, base_commit) as wt:
+        with tempfile.TemporaryDirectory(prefix="factory_nop_precheck_") as tmp:
+            tmp_dir = Path(tmp)
+            (tmp_dir / "test_feature.py").write_text(test_feature_py, encoding="utf-8")
+            env = dict(os.environ)
+            src_path = str(wt.path / "src")
+            env["PYTHONPATH"] = src_path + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+            proc = subprocess.run(
+                [py, "-m", "pytest", "test_feature.py", "--rootdir=.", "-o", "addopts=", "-v", "--tb=no"],
+                cwd=str(tmp_dir),
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            leaks: list[str] = []
+            for line in proc.stdout.splitlines():
+                m = re.match(r"^(test_feature\.py::\S+)\s+PASSED\b", line.strip())
+                if m:
+                    leaks.append(m.group(1))
+            return leaks
+
+
 # ---------------------------------------------------------------------------
 # Stage A: instruction.md
 # ---------------------------------------------------------------------------
@@ -342,7 +373,9 @@ CRITICAL RULES:
 3. CLICK 8.5.1 API & CliRunner ACCURACY (READ CAREFULLY!):
    - `CliRunner().invoke(cmd, args)` catches `click.ClickException` / `click.BadParameter` / `click.UsageError`, prints the error to `result.output`, and terminates with `SystemExit(2)`. Therefore `result.exception` is `SystemExit(2)`, NEVER `click.BadParameter`!
      * When testing errors via `CliRunner`, assert `result.exit_code != 0` (e.g. `assert result.exit_code == 2`).
+     * When testing `Result.exception` for an unhandled command error, keep default `catch_exceptions=True` (using `catch_exceptions=False` re-raises immediately before returning a `Result`!).
      * When testing `pytest.raises(click.BadParameter)` or `pytest.raises(ValueError)`, invoke the class/method/function DIRECTLY (e.g. `param_type.convert("bad", None, None)`), NOT through `CliRunner.invoke()`.
+   - Beware whitespace & ANSI quirks: NEVER call `output.strip()` when asserting leading indentation spaces; `click.style(text)` appends ANSI reset `\x1b[0m` when `reset=True`; `HelpFormatter.write_dl()` sizes the first column dynamically from the longest term (`col_spacing=2` default), NOT a fixed 30-char width.
    - Match Click 8.5.1 exact method signatures from the reference signatures below (e.g., `ParamType.get_metavar(param, ctx)`, `ParamType.get_missing_message(param, ctx)`, `ParamType.shell_complete(ctx, param, incomplete)`).
    - Import any newly added class/function directly from its defining submodule specified in `instruction.md` (e.g. `from click.types import ...`, `from click.formatting import ...`, `from click.shell_completion import ...`, `from click.testing import ...`). Never assume new symbols are re-exported on top-level `click`, and never mutate global Click singletons (`click.STRING`, `click.INT`).
 4. EVERY assertion MUST be explicitly justified by `instruction.md`:
@@ -742,10 +775,38 @@ def generate_task_artifacts(
             cache_salt=f"{proposal.task_id}:final",
         )
 
+    # Fast local NOP_LEAK pre-check (~0.3s against unpatched Click) before patch generation & Docker
+    for local_nop_try in range(1, 3):
+        nop_leaks = _find_local_nop_leaks(repo_path, base_commit, test_feature_py)
+        if not nop_leaks:
+            break
+        test_feature_py = generate_test_feature_py(
+            proposal=proposal,
+            instruction_md=instruction_md,
+            context_engine=context_engine,
+            llm=llm,
+            max_prompt_tokens=max_prompt_tokens,
+            previous_test_code=test_feature_py,
+            repair_feedback=(
+                f"LOCAL NOP_LEAK PRE-CHECK: These tests PASSED on unmodified Click 8.5.1 (before any patch):\n"
+                + "\n".join(f"- {nid}" for nid in nop_leaks)
+                + "\nRewrite ONLY those leaking tests so EVERY test invokes the new parameter/method/behavior "
+                "specified in instruction.md and FAILS on unmodified Click 8.5.1."
+            ),
+            attempt_salt=f"local_nop_{local_nop_try}",
+        )
+        audit = audit_spec_to_test(
+            instruction_md=instruction_md,
+            test_feature_py=test_feature_py,
+            llm=llm,
+            cache_salt=f"{proposal.task_id}:local_nop_{local_nop_try}",
+        )
+
     # Generate reference patch inside disposable Git worktree.
-    # If local smoke tests fail due to a Click 8.5.1 API usage bug inside test_feature.py itself
-    # (e.g. CliRunner SystemExit(2) vs BadParameter, or wrong existing Click method arity),
-    # allow 1 automated test reconciliation + re-audit before retrying patch generation!
+    # If local smoke tests fail due to a Click 8.5.1 API usage bug or self-contradictory assertion
+    # inside test_feature.py itself (e.g. CliRunner SystemExit(2), catch_exceptions=False, .strip()
+    # removing expected whitespace, or wrong Click default spacing), run 1 automated test reconciliation
+    # + re-audit before retrying patch generation!
     try:
         patch_diff = generate_oracle_patch_in_worktree(
             proposal=proposal,
@@ -762,7 +823,14 @@ def generate_task_artifacts(
         err_str = str(patch_err)
         if any(
             hint in err_str
-            for hint in ("SystemExit(", "missing 1 required positional argument", "unexpected keyword argument", "AttributeError")
+            for hint in (
+                "SystemExit(",
+                "missing 1 required positional argument",
+                "unexpected keyword argument",
+                "AttributeError",
+                "catch_exceptions=False",
+                "AssertionError",
+            )
         ):
             test_feature_py = generate_test_feature_py(
                 proposal=proposal,
@@ -772,9 +840,11 @@ def generate_task_artifacts(
                 max_prompt_tokens=max_prompt_tokens,
                 previous_test_code=test_feature_py,
                 repair_feedback=(
-                    "Local verification against a valid Click 8.5.1 implementation revealed Click API usage bugs "
-                    f"in test_feature.py:\n{err_str[:1600]}\n\n"
-                    "Make ONLY minimal surgical fixes to the failing test calls above (preserve all already-passing tests)."
+                    "Local verification against Click 8.5.1 failed after 5 patch attempts, indicating a likely "
+                    f"test-side Click API or expectation mismatch in test_feature.py:\n{err_str[:1600]}\n\n"
+                    "Make ONLY minimal surgical fixes to the failing test calls/assertions above so they align "
+                    "strictly with instruction.md and Click 8.5.1 conventions (preserve all passing tests and "
+                    "ensure zero tests pass on unmodified Click 8.5.1)."
                 ),
                 attempt_salt="api_reconcile",
             )
