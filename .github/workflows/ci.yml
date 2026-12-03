@@ -1,0 +1,45 @@
+name: BenchForge CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install BenchForge dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Clone pinned target repository (pallets/click v8.5.1)
+        run: |
+          git clone https://github.com/pallets/click.git .cache/click
+          git -C .cache/click checkout --detach cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Check Web Studio JavaScript syntax
+        run: node --check factory/static/app.js
+
+      - name: Run Track 1 compliance audit
+        run: python -m factory audit --repo .cache/click
+
+      - name: Scan tracked files for accidental secrets
+        run: |
+          if git grep -n -E '(gsk_[A-Za-z0-9]{10,}|AIza[A-Za-z0-9_-]{20,}|AQ\.Ab8|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})'; then
+            echo "ERROR: Potential secret detected in tracked files!"
+            exit 1
+          fi

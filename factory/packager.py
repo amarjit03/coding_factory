@@ -65,17 +65,71 @@ def _toml_escape(text: str) -> str:
     )
 
 
+def _detect_repo_metadata(repo_path: Path | str | None) -> dict[str, str]:
+    """Detect repository URL, name, release tag, language, and license from a local clone."""
+    meta = {
+        "repository": "https://github.com/pallets/click",
+        "repo_name": "pallets/click",
+        "release_tag": "8.5.1",
+        "language": "python",
+        "license_name": "BSD-3-Clause",
+    }
+    if repo_path is None:
+        return meta
+    rp = Path(repo_path)
+    if not rp.exists():
+        return meta
+    try:
+        url = subprocess.run(
+            ["git", "-C", str(rp), "remote", "get-url", "origin"],
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.strip()
+        if url:
+            clean_url = url[:-4] if url.endswith(".git") else url
+            meta["repository"] = clean_url
+            parts = [p for p in clean_url.rstrip("/").split("/") if p]
+            if len(parts) >= 2:
+                meta["repo_name"] = f"{parts[-2]}/{parts[-1]}"
+    except Exception:
+        pass
+    try:
+        tag = subprocess.run(
+            ["git", "-C", str(rp), "describe", "--tags", "--exact-match"],
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.strip()
+        if tag:
+            meta["release_tag"] = tag
+    except Exception:
+        pass
+    return meta
+
+
 def render_task_toml(
     task_id: str,
     title: str,
     subsystem_slug: str,
     base_commit: str,
     difficulty: str = "medium",
+    *,
+    repository: str = "https://github.com/pallets/click",
+    repo_name: str = "pallets/click",
+    release_tag: str = "8.5.1",
+    language: str = "python",
+    license_name: str = "BSD-3-Clause",
 ) -> str:
-    """Render Harbor 0.25.x schema_version='1.4' task.toml."""
+    """Render Harbor 0.25.x schema_version='1.4' task.toml with full repo & license metadata."""
     safe_name = task_id.replace("_", "-").lower()
     safe_desc = _toml_escape(title)
     safe_sub = _toml_escape(subsystem_slug)
+    safe_repo = _toml_escape(repository)
+    safe_repo_name = _toml_escape(repo_name)
+    safe_tag = _toml_escape(release_tag)
+    safe_lang = _toml_escape(language)
+    safe_lic = _toml_escape(license_name)
     return (
         'schema_version = "1.4"\n'
         "artifacts = []\n\n"
@@ -83,11 +137,16 @@ def render_task_toml(
         f'name = "factory/{safe_name}"\n'
         'version = "1.0.0"\n'
         f'description = "{safe_desc}"\n'
-        'authors = [{ name = "Automated Coding Task Factory" }]\n'
-        f'keywords = ["python", "click", "feature-development", "{safe_sub}"]\n\n'
+        'authors = [{ name = "BenchForge (Automated Coding Task Factory)" }]\n'
+        f'keywords = ["{safe_lang}", "click", "feature-development", "{safe_sub}"]\n\n'
         "[metadata]\n"
         f'difficulty = "{difficulty}"\n'
         'category = "feature-development"\n'
+        f'repository = "{safe_repo}"\n'
+        f'repo_name = "{safe_repo_name}"\n'
+        f'release_tag = "{safe_tag}"\n'
+        f'language = "{safe_lang}"\n'
+        f'license = "{safe_lic}"\n'
         f'base_commit = "{base_commit}"\n'
         f'subsystem = "{safe_sub}"\n\n'
         "[verifier]\n"
@@ -176,7 +235,15 @@ def lint_task_package(task_dir: Path) -> list[str]:
     # Validate TOML + Harbor TaskConfig if available
     try:
         raw_toml = (task_dir / "task.toml").read_text(encoding="utf-8")
-        tomllib.loads(raw_toml)
+        parsed_toml = tomllib.loads(raw_toml)
+        meta = parsed_toml.get("metadata", {}) if isinstance(parsed_toml, dict) else {}
+        base_commit = str(meta.get("base_commit", "")).strip()
+        if len(base_commit) != 40 or any(c not in "0123456789abcdefABCDEF" for c in base_commit):
+            errors.append("task.toml [metadata].base_commit must be a 40-character commit hash")
+        if not str(meta.get("repository", "")).strip():
+            errors.append("task.toml [metadata].repository is required")
+        if not str(meta.get("license", "")).strip():
+            errors.append("task.toml [metadata].license is required")
         try:
             from harbor.models.task.config import TaskConfig  # type: ignore
 
@@ -233,6 +300,7 @@ def package_harbor_task(
         shutil.rmtree(task_path)
     task_path.mkdir(parents=True, exist_ok=True)
 
+    repo_meta = _detect_repo_metadata(repo_path)
     _write_lf(
         task_path / "task.toml",
         render_task_toml(
@@ -240,6 +308,11 @@ def package_harbor_task(
             title=proposal.title,
             subsystem_slug=proposal.subsystem_slug,
             base_commit=base_commit,
+            repository=repo_meta["repository"],
+            repo_name=repo_meta["repo_name"],
+            release_tag=repo_meta["release_tag"],
+            language=repo_meta["language"],
+            license_name=repo_meta["license_name"],
         ),
     )
     _write_lf(task_path / "instruction.md", instruction_md)

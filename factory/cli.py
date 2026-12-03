@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from factory.analyzer import analyze_repository, harvest_pass_to_pass_in_docker
+from factory.compliance import run_compliance_audit, run_doctor
 from factory.config import DEFAULT_BASE_COMMIT, FactoryConfig
 from factory.context_engine import ContextEngine, TokenCounter
 from factory.generator import collect_pytest_nodeids
@@ -356,6 +357,58 @@ def _cmd_ui(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_audit_report(title: str, report, as_json: bool = False) -> int:
+    if as_json:
+        print(json.dumps(report.to_dict(), indent=2))
+        return 0 if report.passed else 1
+    print(f"\n=== {title} ===")
+    for chk in report.checks:
+        tag = f"[{chk.status:4s}]"
+        print(f"  {tag} {chk.name:<28s} {chk.detail}")
+    if report.task_results:
+        print("\n  Task Package Summary:")
+        print(f"  {'TASK':<10s} {'SUBSYSTEM':<22s} {'NOP':<6s} {'ORACLE':<7s} {'F2P':<5s} {'P2P':<6s} {'LICENSE':<14s} {'STATUS'}")
+        for t in report.task_results:
+            ok = (
+                not t["lint_errors"]
+                and t["leakage_passed"]
+                and not t["security_issues"]
+                and t["nop_reward"] == 0.0
+                and t["oracle_reward"] == 1.0
+            )
+            nop_s = "null" if t["nop_reward"] is None else f"{t['nop_reward']:.1f}"
+            orc_s = "null" if t["oracle_reward"] is None else f"{t['oracle_reward']:.1f}"
+            print(
+                f"  {t['task_id']:<10s} {t['subsystem']:<22s} {nop_s:<6s} {orc_s:<7s} "
+                f"{t['f2p_count']:<5d} {t['p2p_count']:<6d} {t['license']:<14s} {'PASS' if ok else 'FAIL'}"
+            )
+            for err in t["lint_errors"] + t["leakage_violations"] + t["security_issues"]:
+                print(f"      -> {err}")
+    print(f"\nOVERALL RESULT: {'PASS' if report.passed else 'FAIL'}\n")
+    return 0 if report.passed else 1
+
+
+def _cmd_doctor(args: argparse.Namespace) -> int:
+    report = run_doctor(
+        workspace_root=args.workspace,
+        repo_path=args.repo,
+        base_commit=args.base_commit,
+    )
+    return _print_audit_report("BenchForge Environment Preflight (doctor)", report, as_json=args.json)
+
+
+def _cmd_audit(args: argparse.Namespace) -> int:
+    report = run_compliance_audit(
+        workspace_root=args.workspace,
+        tasks_dir=args.tasks_dir,
+        logs_dir=args.logs_dir,
+        repo_path=args.repo,
+        base_commit=args.base_commit,
+        min_tasks=args.min_tasks,
+    )
+    return _print_audit_report("BenchForge Track 1 Compliance Audit", report, as_json=args.json)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m factory",
@@ -442,6 +495,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_ui.add_argument("--port", type=int, default=8080, help="Bind port (default: 8080)")
     p_ui.add_argument("--workspace", default=".", help="Factory workspace root directory")
     p_ui.set_defaults(func=_cmd_ui)
+
+    # Preflight environment diagnostics
+    p_doc = sub.add_parser("doctor", help="Check Docker, Harbor 0.25.x, Git, Python, disk space, and API keys")
+    p_doc.add_argument("--workspace", default=".", help="Factory workspace root directory")
+    p_doc.add_argument("--repo", default=None, help="Optional path to local target git clone")
+    p_doc.add_argument("--base-commit", default=DEFAULT_BASE_COMMIT, help="Expected 40-char base commit SHA")
+    p_doc.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_doc.set_defaults(func=_cmd_doctor)
+
+    # Standalone Track 1 compliance & task-package audit
+    p_aud = sub.add_parser("audit", help="Audit all generated Harbor tasks & logs against Track 1 acceptance criteria")
+    p_aud.add_argument("--workspace", default=".", help="Factory workspace root directory")
+    p_aud.add_argument("--tasks-dir", default="tasks", help="Generated Harbor tasks directory")
+    p_aud.add_argument("--logs-dir", default="validation_logs", help="Harbor validation logs directory")
+    p_aud.add_argument("--repo", default=None, help="Path to local target git clone for AST overlap check")
+    p_aud.add_argument("--base-commit", default=DEFAULT_BASE_COMMIT, help="Expected 40-char base commit SHA")
+    p_aud.add_argument("--min-tasks", type=int, default=5, help="Minimum expected task count")
+    p_aud.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_aud.set_defaults(func=_cmd_audit)
 
     return parser
 
