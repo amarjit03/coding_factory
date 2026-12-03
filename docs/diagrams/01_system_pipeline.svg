@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="770" viewBox="0 0 1160 770" role="img" aria-label="BenchForge — End-to-End Autonomous Task Factory Architecture">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#71717a"/>
+    </marker>
+    <marker id="arr-hi" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d4d4d8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6ee7b7"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fcd34d"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="770" rx="14" fill="#09090b" stroke="#27272e" stroke-width="1.5"/>
+  <text x="32" y="40" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">BenchForge — End-to-End Autonomous Task Factory Architecture</text>
+  <text x="32" y="62" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5">5-stage deterministic pipeline turning a clean pallets/click v8.5.1 clone into verified Harbor 0.25.x benchmark packages</text>
+  <line x1="32" y1="78" x2="1128" y2="78" stroke="#27272e" stroke-width="1"/>
+  <rect x="32" y="96" width="1096" height="106" rx="11" fill="#111115" stroke="#27272e" stroke-width="1.2"/>
+  <rect x="46" y="107" width="26" height="20" rx="5" fill="#fafafa"/>
+  <text x="59" y="121" text-anchor="middle" fill="#09090b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">01</text>
+  <text x="80" y="121" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.2">CLEAN INPUTS &amp; SECRETS ISOLATION</text>
+  <rect x="48" y="134" width="340" height="56" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="300.8" y="143" width="77.2" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="339.4" y="156" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">READ-ONLY</text>
+  <text x="62" y="157" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Clean Target Clone</text>
+  <text x="62" y="175" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">pallets/click v8.5.1 @ cf19179e8e2f</text>
+  <rect x="410" y="134" width="340" height="56" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="676.4" y="143" width="63.6" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="708.2" y="156" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">0 LEAKS</text>
+  <text x="424" y="157" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Environment API Keys</text>
+  <text x="424" y="175" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">GEMINI / GROQ / OPENAI via env headers</text>
+  <rect x="772" y="134" width="340" height="56" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="1045.2" y="143" width="56.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="1073.6" y="156" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">cli.py</text>
+  <text x="786" y="157" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">CLI &amp; Studio Entrypoints</text>
+  <text x="786" y="175" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">python -m factory run | doctor | audit | ui</text>
+  <line x1="580" y1="202" x2="580" y2="224" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="32" y="226" width="1096" height="114" rx="11" fill="#111115" stroke="#27272e" stroke-width="1.2"/>
+  <rect x="46" y="237" width="26" height="20" rx="5" fill="#fafafa"/>
+  <text x="59" y="251" text-anchor="middle" fill="#09090b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">02</text>
+  <text x="80" y="251" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.2">REPOSITORY ANALYSIS &amp; ZERO-GPU CONTEXT ENGINE</text>
+  <rect x="48" y="264" width="340" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="287.2" y="273" width="90.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="332.6" y="286" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">analyzer.py</text>
+  <text x="62" y="287" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Merkle-Cached AST Indexer</text>
+  <text x="62" y="305" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">17 files, 12,706 lines, SHA-256 SQLite</text>
+  <text x="62" y="320.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Warm load in ~60 ms</text>
+  <rect x="410" y="264" width="340" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="683.2" y="273" width="56.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="711.6" y="286" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">DOCKER</text>
+  <text x="424" y="287" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Docker Baseline Harvester</text>
+  <text x="424" y="305" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Builds python:3.12-slim + flit_core</text>
+  <text x="424" y="320.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Harvests 2,434 verified p2p tests</text>
+  <rect x="772" y="264" width="340" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="990.8" y="273" width="111.2" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="1046.4" y="286" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">context_engine</text>
+  <text x="786" y="287" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Zero-GPU Context Compression</text>
+  <text x="786" y="305" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">PageRank RepoMap + BM25 + AST Zoom</text>
+  <text x="786" y="320.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Compresses 100k -&gt; ~1.1k-2.3k tokens</text>
+  <line x1="388" y1="296" x2="408" y2="296" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="750" y1="296" x2="770" y2="296" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="580" y1="340" x2="580" y2="362" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="32" y="364" width="1096" height="114" rx="11" fill="#111115" stroke="#27272e" stroke-width="1.2"/>
+  <rect x="46" y="375" width="26" height="20" rx="5" fill="#fafafa"/>
+  <text x="59" y="389" text-anchor="middle" fill="#09090b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">03</text>
+  <text x="80" y="389" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.2">DIVERSITY IDEATION &amp; SPEC-FIRST GENERATION</text>
+  <rect x="48" y="402" width="252" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="206.0" y="411" width="84.0" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="248.0" y="424" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">ideator.py</text>
+  <text x="62" y="425" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Disjoint Ideator</text>
+  <text x="62" y="443" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">5 primary + backup slots</text>
+  <text x="62" y="458.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">AST, antonym &amp; git novelty</text>
+  <rect x="318" y="402" width="252" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="476.0" y="411" width="84.0" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="518.0" y="424" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">SPEC-FIRST</text>
+  <text x="332" y="425" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Spec + Leakage</text>
+  <text x="332" y="443" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Writes instruction.md first</text>
+  <text x="332" y="458.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Blocks line # / diff leaks</text>
+  <rect x="588" y="402" width="252" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="746.0" y="411" width="84.0" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="788.0" y="424" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">auditor.py</text>
+  <text x="602" y="425" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Tests &amp; NOP Check</text>
+  <text x="602" y="443" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Spec-to-Test quote audit</text>
+  <text x="602" y="458.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">0.3s local unpatched check</text>
+  <rect x="858" y="402" width="254" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="1011.2" y="411" width="90.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="1056.6" y="424" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">worktree.py</text>
+  <text x="872" y="425" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Worktree Patcher</text>
+  <text x="872" y="443" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Search-replace + ast.parse</text>
+  <text x="872" y="458.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Local smoke -&gt; git diff</text>
+  <line x1="300" y1="434" x2="316" y2="434" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="570" y1="434" x2="586" y2="434" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="840" y1="434" x2="856" y2="434" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="580" y1="478" x2="580" y2="500" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="32" y="502" width="1096" height="114" rx="11" fill="#111115" stroke="#27272e" stroke-width="1.2"/>
+  <rect x="46" y="513" width="26" height="20" rx="5" fill="#fafafa"/>
+  <text x="59" y="527" text-anchor="middle" fill="#09090b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">04</text>
+  <text x="80" y="527" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.2">HARBOR 0.25.x VERIFICATION, OVERLAP AUDIT &amp; AST MUTATION LAB</text>
+  <rect x="48" y="540" width="252" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="199.2" y="549" width="90.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="244.6" y="562" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">packager.py</text>
+  <text x="62" y="563" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Harbor Packager</text>
+  <text x="62" y="581" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">task.toml (1.4) + repo/license</text>
+  <text x="62" y="596.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Isolated grade.py &amp; test.sh</text>
+  <rect x="318" y="540" width="252" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="469.2" y="549" width="90.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="514.6" y="562" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">verifier.py</text>
+  <text x="332" y="563" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Docker nop &amp; oracle</text>
+  <text x="332" y="581" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">nop = 0.0 &amp; oracle = 1.0</text>
+  <text x="332" y="596.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Max 3 self-healing retries</text>
+  <rect x="588" y="540" width="252" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="752.8" y="549" width="77.2" height="19" rx="5" fill="#0d281c" stroke="#1f6f4a" stroke-width="1"/>
+  <text x="791.4" y="562" text-anchor="middle" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">0 OVERLAP</text>
+  <text x="602" y="563" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Cross-Task Audit</text>
+  <text x="602" y="581" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Maps diff lines to AST nodes</text>
+  <text x="602" y="596.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Proves 0 file / symbol overlap</text>
+  <rect x="858" y="540" width="254" height="64" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="1018.0" y="549" width="84.0" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="1060.0" y="562" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">mutator.py</text>
+  <text x="872" y="563" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">AST Mutator</text>
+  <text x="872" y="581" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">3 diff-targeted mutants/task</text>
+  <text x="872" y="596.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">92.9% killed + test hardening</text>
+  <line x1="300" y1="572" x2="316" y2="572" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="570" y1="572" x2="586" y2="572" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="840" y1="572" x2="856" y2="572" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="580" y1="616" x2="580" y2="638" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="32" y="640" width="1096" height="106" rx="11" fill="#111115" stroke="#27272e" stroke-width="1.2"/>
+  <rect x="46" y="651" width="26" height="20" rx="5" fill="#fafafa"/>
+  <text x="59" y="665" text-anchor="middle" fill="#09090b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">05</text>
+  <text x="80" y="665" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.2">VERIFIED HACKATHON DELIVERABLES &amp; CONTROL INTERFACES</text>
+  <rect x="48" y="678" width="340" height="56" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="307.6" y="687" width="70.4" height="19" rx="5" fill="#0d281c" stroke="#1f6f4a" stroke-width="1"/>
+  <text x="342.8" y="700" text-anchor="middle" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">5/5 PASS</text>
+  <text x="62" y="701" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">5 Harbor Task Packages</text>
+  <text x="62" y="719" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">tasks/task_01 .. task_05 (0 manual edits)</text>
+  <rect x="410" y="678" width="340" height="56" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="649.2" y="687" width="90.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="694.6" y="700" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">reporter.py</text>
+  <text x="424" y="701" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Validation Report &amp; Logs</text>
+  <text x="424" y="719" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">VALIDATION_REPORT.md + validation_logs/</text>
+  <rect x="772" y="678" width="340" height="56" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="1024.8" y="687" width="77.2" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="1063.4" y="700" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">web_ui.py</text>
+  <text x="786" y="701" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">BenchForge Studio &amp; Audit CLI</text>
+  <text x="786" y="719" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">FastAPI + SSE Web UI + compliance.py</text>
+</svg>

@@ -4,59 +4,7 @@
 
 **BenchForge** is an end-to-end, self-healing Python pipeline (`python -m factory run ...`) built for **Innodata AI Hackathon — Track 1 (Coding Task Factory)**. Given any clean local Git clone of **`pallets/click`** (`v8.5.1`, `BSD-3-Clause`, pinned commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`), BenchForge autonomously analyzes the codebase, ideates **5 substantively distinct feature-development tasks**, generates complete **Harbor `0.25.x`** task packages, verifies `nop = 0.0` and `oracle = 1.0` inside isolated Docker containers, executes surgical AST mutation testing (`>= 90%` kill rate), and generates `VALIDATION_REPORT.md` plus raw Harbor logs — with **zero manual edits** to any generated task.
 
-```mermaid
-flowchart TD
-    subgraph Inputs["1. Clean Inputs & Secrets Isolation"]
-        R["Local Git Clone: pallets/click @ cf19179e8e2f"]
-        E["Env API Keys (x-goog-api-key / Bearer, never written to tasks)"]
-        CLI["CLI Entrypoint: python -m factory run"]
-    end
-
-    subgraph Indexing["2. Repository Analysis & Zero-GPU Context Engine"]
-        A["analyzer.py: Merkle SHA-256 SQLite AST Index"]
-        P2P["Docker Baseline Harvester: 2,434 Verified pass_to_pass Tests"]
-        CE["context_engine.py: PageRank RepoMap + BM25 + AST Symbol Zoom + PromptBudgeter"]
-    end
-
-    subgraph IdeateGen["3. Diversity Ideation & Spec-First Generation"]
-        ID["ideator.py: 5 Disjoint Subsystems + Backup Slots + AST/Antonym/Git Novelty Gate"]
-        SPEC["generator.py: Generate instruction.md -> Leakage Audit"]
-        TEST["generator.py: Generate test_feature.py -> Verbatim Spec-to-Test Audit -> 0.3s Local NOP Pre-Check"]
-        WT["DisposableWorktree: Search-Replace Patch + ast.parse + Local Smoke Test -> git diff"]
-    end
-
-    subgraph HarborVerify["4. Harbor 0.25.x Packaging, Verification & Mutation Lab"]
-        PKG["packager.py: Emit task.toml (schema 1.4), Dockerfile, solve.sh, test.sh, isolated grade.py"]
-        VER["verifier.py: Harbor nop (0.0) & oracle (1.0) in Docker + 3-Retry Self-Healing Loop"]
-        OVL["auditor.py: Cross-Task AST Diff Overlap Audit (0 File / 0 Symbol Overlap)"]
-        MUT["mutator.py: Surgical Diff-Targeted AST Mutants -> Harbor oracle (< 1.0) + Test Hardening"]
-    end
-
-    subgraph Outputs["5. Verified Deliverables & Control Interfaces"]
-        TASKS["tasks/task_01 .. task_05 (Harbor 0.25.x Packages)"]
-        REP["VALIDATION_REPORT.md + validation_logs/ Raw Evidence"]
-        UI["BenchForge Studio Web UI (FastAPI + SSE) & doctor/audit CLI"]
-    end
-
-    R --> CLI
-    E --> CLI
-    CLI --> A
-    CLI --> P2P
-    A --> CE
-    CE --> ID
-    ID --> SPEC
-    SPEC --> TEST
-    TEST --> WT
-    WT --> PKG
-    P2P --> PKG
-    PKG --> VER
-    VER --> OVL
-    OVL --> MUT
-    MUT --> TASKS
-    MUT --> REP
-    TASKS --> UI
-    REP --> UI
-```
+![BenchForge End-to-End Autonomous Task Factory Architecture](docs/diagrams/01_system_pipeline.svg)
 
 ---
 
@@ -71,19 +19,7 @@ flowchart TD
 5. **AST Symbol-Slice Zoom (`zoom_target_context`):** Extracts only file imports + verbatim target class/method lines (whole-class zoom for classes `<= 220` lines) + elided sibling method signatures (`core.py`: `31,779` → `~2,350` tokens, >92% reduction).
 6. **Priority Atomic Prompt Packing (`PromptBudgeter`) + Log Compaction (`compact_pytest_output`):** Enforces strict token budgets while pinning static system instructions at the prompt prefix (maximizing provider KV prefix cache hits) and compacting verbose `pytest` tracebacks during self-healing retries.
 
-```mermaid
-flowchart LR
-    RAW["src/click/*.py (17 files, 12,706 lines, 100,342 raw tokens)"] --> MERKLE["MerkleASTCache (SHA-256 + SQLite, ~60ms warm load)"]
-    MERKLE --> GRAPH["SymbolGraph + Personalized PageRank (biased to target subsystem)"]
-    MERKLE --> BM25["BM25SymbolIndex (CamelCase + snake_case lexical search)"]
-    MERKLE --> ZOOM["AST Symbol-Slice Zoom (imports + target class/method + elided siblings)"]
-    GRAPH --> RMAP["Binary-Search RepoMap (~1,100 tokens, 99% reduction)"]
-    BM25 --> RMAP
-    RMAP --> PACK["PromptBudgeter (Pinned Static Prefix + Priority Dynamic Payload)"]
-    ZOOM --> PACK
-    LOGS["Verbose pytest Tracebacks"] --> COMP["compact_pytest_output"] --> PACK
-    PACK --> LLM["LLMClient (TPM/RPM Pacer + SQLite Response Cache + Pydantic v2 Repair)"]
-```
+![Under the Hood — Zero-GPU Context & Token Optimization Engine](docs/diagrams/02_context_engine.svg)
 
 ### 2.2 Clean Git Isolation (`factory/worktree.py`)
 All AST analysis, oracle patch generation, `git apply --check` validation, local smoke tests, and mutation diff generation execute inside ephemeral `git worktree add --detach` directories managed by `DisposableWorktree` (`try/finally` cleanup with `git worktree remove --force` + `git worktree prune`). The supplied base clone is verified clean (`git status --porcelain == ""`) before and after every run.
@@ -128,75 +64,13 @@ Runs `harbor run -p <task_dir> -a nop -k 1 -o <out> --no-delete -y` and `-a orac
 - `ENV_CRASH` (`reward is None`) → lints `task.toml`, `Dockerfile`, `solve.sh`, `test.sh`, verifies `git apply`, and rebuilds.
 - If a primary subsystem still fails after max retries, the orchestrator automatically falls back to an unused disjoint backup subsystem (`BACKUP_CLICK_SUBSYSTEMS`) while archiving prior attempt logs for transparency.
 
-```mermaid
-sequenceDiagram
-    participant Orch as Orchestrator
-    participant LLM as LLMClient
-    participant Aud as Auditor
-    participant WT as DisposableWorktree
-    participant Har as Harbor + Docker
-
-    Orch->>LLM: 1. Ideate feature for exclusive subsystem
-    Orch->>Aud: Check AST + Antonym + git log -S Novelty Gate
-    Orch->>LLM: 2. Generate instruction.md (spec-first, before patch)
-    Orch->>Aud: Static Leakage Check (no line numbers / diffs / harness files)
-    Orch->>LLM: 3. Generate tests/test_feature.py from instruction.md
-    Orch->>Aud: Independent Spec-to-Test Verbatim Quote Audit
-    Orch->>WT: 4. Fast 0.3s Local NOP Pre-Check on unpatched Click
-    alt Any test passes on unpatched Click
-        Orch->>LLM: Tighten leaking tests before Docker
-    end
-    Orch->>LLM: 5. Generate Search-Replace PatchEditBundle
-    Orch->>WT: Apply edits + ast.parse + Local Smoke & Regression Check -> git diff
-    Orch->>Har: 6. Package Harbor 0.25.x folder & run -a nop
-    Har-->>Orch: nop reward (must be 0.0)
-    Orch->>Har: 7. Run -a oracle (applies solve.sh + runs f2p & 2,434 p2p)
-    Har-->>Orch: oracle reward (must be 1.0)
-    loop Max 3 Self-Healing Retries if nop != 0.0 or oracle != 1.0
-        Orch->>Orch: Classify: NOP_LEAK / REGRESSION_BREAK / ORACLE_FAIL / ENV_CRASH
-        Orch->>LLM: Repair test_feature.py or patch.diff using compacted tracebacks
-        Orch->>Har: Re-package and re-run Harbor nop + oracle
-    end
-    alt Still unaccepted after retries
-        Orch->>Orch: Fall back to next unused disjoint backup subsystem
-    end
-```
+![Under the Hood — Spec-First Generation, Isolation & Self-Healing Sequence](docs/diagrams/03_self_healing_sequence.svg)
 
 ### 2.7 Surgical AST Mutation Testing & Automated Test Hardening (`factory/mutator.py`, `factory/orchestrator.py`)
 Applies `solution/patch.diff` in a worktree, identifies exact diff-modified executable AST lines (skipping docstrings, comments, and annotations), and applies offset-exact source mutations across diverse operators (`remove_validation_guard`, `invert_conditional`, `flip_comparison`, `flip_bool_op`, `corrupt_return`, `flip_bool_literal`, `flip_arithmetic`) with LLM semantic fallback if fewer than 3 sites exist. Every mutant is verified syntactically (`ast.parse`) and via `git apply --check`, then evaluated under Harbor `oracle` to confirm `reward < 1.0`.
 - **Mutation-Guided Test Hardening (`_harden_task_if_survivors`):** If a task has surviving mutants, the orchestrator automatically asks the LLM to append spec-justified edge-case tests targeting the survived behaviors, stages candidate Harbor `nop` + `oracle` checks in isolated temp directories, and promotes the hardened suite only when `nop = 0.0`, `oracle = 1.0`, Spec-to-Test audit passes, and the kill rate strictly improves.
 
-```mermaid
-flowchart TD
-    subgraph Container["Inside Harbor Docker Container (python:3.12-slim)"]
-        TSH["tests/test.sh: Pre-seed /logs/verifier/reward.txt = 0.0"]
-        GPY["tests/grade.py: Subprocess-Isolated Grader"]
-        SP1["Subprocess 1: pytest test_feature.py (f2p suite)"]
-        SP2["Subprocess 2: pytest /app/tests (2,434 p2p baseline suite)"]
-        MATH["Reward Formula: p2p_failed > 0 -> 0.0; all f2p pass -> 1.0; else f2p_passed / f2p_total"]
-        OUT["Write reward.txt + details.json -> Always exit 0 (Zero null crashes)"]
-        TSH --> GPY
-        GPY --> SP1
-        GPY --> SP2
-        SP1 --> MATH
-        SP2 --> MATH
-        MATH --> OUT
-    end
-
-    subgraph MutLab["Automated AST Mutation Lab (factory/mutator.py)"]
-        PD["Verified solution/patch.diff"]
-        MAP["Map Diff Lines to Executable Python AST Nodes"]
-        OPS["Apply Diverse AST Operators (invert_conditional, flip_comparison, remove_validation_guard, corrupt_return)"]
-        CHECK["Verify ast.parse + git apply --check"]
-        HMUT["Run Harbor -a oracle on Mutant Patch"]
-        DEC{"Mutant oracle reward < 1.0?"}
-        KILLED["KILLED (Tests detected broken implementation)"]
-        SURV["SURVIVED -> _harden_task_if_survivors (stage temp nop/oracle -> promote only if kill rate improves)"]
-        PD --> MAP --> OPS --> CHECK --> HMUT --> DEC
-        DEC -->|"Yes"| KILLED
-        DEC -->|"No"| SURV
-    end
-```
+![Under the Hood — Subprocess-Isolated Docker Grading & AST Mutation Lab](docs/diagrams/04_docker_grading_mutation.svg)
 
 ### 2.8 Preflight Diagnostics, Compliance Auditor & Local Studio UI (`factory/compliance.py`, `factory/web_ui.py`)
 - `python -m factory doctor` validates Python, Git, Docker Engine, Harbor `0.25.x`, disk space, clean target clone, and LLM API key availability without ever exposing raw secrets.

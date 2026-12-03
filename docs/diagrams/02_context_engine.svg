@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="440" viewBox="0 0 1160 440" role="img" aria-label="Under the Hood — Zero-GPU Context &amp; Token Optimization Engine">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#71717a"/>
+    </marker>
+    <marker id="arr-hi" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d4d4d8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6ee7b7"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fcd34d"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="440" rx="14" fill="#09090b" stroke="#27272e" stroke-width="1.5"/>
+  <text x="32" y="40" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">Under the Hood — Zero-GPU Context &amp; Token Optimization Engine</text>
+  <text x="32" y="62" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5">Deterministic AST + Graph + Lexical pipeline (factory/context_engine.py) cutting 100,342 raw tokens down by 92-99% with 0 GPU</text>
+  <line x1="32" y1="78" x2="1128" y2="78" stroke="#27272e" stroke-width="1"/>
+  <rect x="32" y="118" width="200" height="128" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="176.0" y="127" width="46.0" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="199.0" y="140" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">RAW</text>
+  <text x="46" y="141" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Raw Target Repo</text>
+  <text x="46" y="159" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">src/click/*.py</text>
+  <text x="46" y="174.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">17 source files</text>
+  <text x="46" y="190.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">12,706 lines of code</text>
+  <text x="46" y="205.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">100,342 raw tokens</text>
+  <text x="46" y="221.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">(core.py alone: 31,779)</text>
+  <rect x="32" y="278" width="200" height="110" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="172.0" y="287" width="50.0" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="197.0" y="300" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">RETRY</text>
+  <text x="46" y="301" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Failure Logs</text>
+  <text x="46" y="319" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Verbose pytest tracebacks</text>
+  <text x="46" y="334.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">from self-healing retries</text>
+  <text x="46" y="350.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Trimmed to assertion</text>
+  <text x="46" y="365.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">headers &amp; failure diffs</text>
+  <rect x="272" y="118" width="210" height="128" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="422.0" y="127" width="50.0" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="447.0" y="140" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">CACHE</text>
+  <text x="286" y="141" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">MerkleASTCache</text>
+  <text x="286" y="159" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">SHA-256 per .py file</text>
+  <text x="286" y="174.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Directory Merkle root</text>
+  <text x="286" y="190.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">SQLite AST persistence</text>
+  <text x="286" y="205.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">~60 ms warm reload</text>
+  <text x="286" y="221.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Zero GPU / 0 MB vectors</text>
+  <rect x="272" y="278" width="210" height="110" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="408.4" y="287" width="63.6" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="440.2" y="300" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">COMPACT</text>
+  <text x="286" y="301" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Log Compactor</text>
+  <text x="286" y="319" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">compact_pytest_output()</text>
+  <text x="286" y="334.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Preserves failing node IDs</text>
+  <text x="286" y="350.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">&amp; exact AssertionErrors</text>
+  <text x="286" y="365.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Cuts retry tokens &gt;80%</text>
+  <line x1="232" y1="182" x2="270" y2="182" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <line x1="232" y1="333" x2="270" y2="333" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="526" y="98" width="256" height="82" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="708.4" y="107" width="63.6" height="19" rx="5" fill="#0d281c" stroke="#1f6f4a" stroke-width="1"/>
+  <text x="740.2" y="120" text-anchor="middle" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">99% CUT</text>
+  <text x="540" y="121" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">PageRank RepoMap</text>
+  <text x="540" y="139" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Import, inheritance &amp; ref graph</text>
+  <text x="540" y="154.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Personalized PageRank biased to</text>
+  <text x="540" y="170.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">target subsystem (~1,100 tokens)</text>
+  <rect x="526" y="194" width="256" height="82" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="708.4" y="203" width="63.6" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="740.2" y="216" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">LEXICAL</text>
+  <text x="540" y="217" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">BM25SymbolIndex</text>
+  <text x="540" y="235" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Zero-GPU Okapi BM25 index</text>
+  <text x="540" y="250.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Splits CamelCase &amp; snake_case</text>
+  <text x="540" y="266.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Exact symbol/method discovery</text>
+  <rect x="526" y="290" width="256" height="98" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="708.4" y="299" width="63.6" height="19" rx="5" fill="#0d281c" stroke="#1f6f4a" stroke-width="1"/>
+  <text x="740.2" y="312" text-anchor="middle" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">92% CUT</text>
+  <text x="540" y="313" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">AST Symbol Zoom</text>
+  <text x="540" y="331" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Top-of-file imports + verbatim</text>
+  <text x="540" y="346.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">target class/method bodies +</text>
+  <text x="540" y="362.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">elided sibling signatures</text>
+  <text x="540" y="377.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">(core.py: 31,779 -&gt; ~2,350 tok)</text>
+  <path d="M 482 182 L 504 182 L 504 139 L 524 139" fill="none" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="482" y1="182" x2="524" y2="235" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 482 182 L 504 182 L 504 339 L 524 339" fill="none" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="824" y="114" width="304" height="126" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="1061.2" y="123" width="56.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="1089.6" y="136" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">PACKER</text>
+  <text x="838" y="137" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">PromptBudgeter</text>
+  <text x="838" y="155" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Atomic priority-ordered chunk packing</text>
+  <text x="838" y="170.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Pins static system prompt at prefix</text>
+  <text x="838" y="186.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">(maximizes provider KV cache hits)</text>
+  <text x="838" y="201.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Enforces strict token ceiling</text>
+  <text x="838" y="217.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">tiktoken exact cl100k_base counting</text>
+  <rect x="824" y="268" width="304" height="120" rx="9" fill="#18181d" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="1061.2" y="277" width="56.8" height="19" rx="5" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="1089.6" y="290" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">CLIENT</text>
+  <text x="838" y="291" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">LLMClient (factory/llm.py)</text>
+  <text x="838" y="309" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Header auth (x-goog-api-key / Bearer)</text>
+  <text x="838" y="324.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Sliding-window TPM &amp; RPM pacer</text>
+  <text x="838" y="340.0" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">SQLite SHA-256 response cache</text>
+  <text x="838" y="355.5" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2">Pydantic v2 strict JSON auto-repair</text>
+  <path d="M 782 139 L 802 139 L 802 156 L 822 156" fill="none" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 782 235 L 802 235 L 802 178 L 822 178" fill="none" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 782 339 L 802 339 L 802 202 L 822 202" fill="none" stroke="#71717a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 482 365 L 504 365 L 504 406 L 802 406 L 802 220 L 822 220" fill="none" stroke="#71717a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+  <line x1="976" y1="240" x2="976" y2="266" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+</svg>

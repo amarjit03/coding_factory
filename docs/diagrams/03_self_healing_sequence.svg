@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="690" viewBox="0 0 1160 690" role="img" aria-label="Under the Hood — Spec-First Generation, Isolation &amp; Self-Healing Sequence">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#71717a"/>
+    </marker>
+    <marker id="arr-hi" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d4d4d8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6ee7b7"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fcd34d"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="690" rx="14" fill="#09090b" stroke="#27272e" stroke-width="1.5"/>
+  <text x="32" y="40" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">Under the Hood — Spec-First Generation, Isolation &amp; Self-Healing Sequence</text>
+  <text x="32" y="62" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5">Exact control flow ensuring zero prompt leakage, clean Git worktree isolation, fast local NOP detection, and Harbor recovery</text>
+  <line x1="32" y1="78" x2="1128" y2="78" stroke="#27272e" stroke-width="1"/>
+  <rect x="42" y="98" width="176" height="44" rx="8" fill="#18181d" stroke="#3f3f4a" stroke-width="1.3"/>
+  <text x="130" y="117" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">Orchestrator</text>
+  <text x="130" y="133" text-anchor="middle" fill="#71717a" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">orchestrator.py</text>
+  <line x1="130" y1="142" x2="130" y2="652" stroke="#3f3f4a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <rect x="267" y="98" width="176" height="44" rx="8" fill="#18181d" stroke="#3f3f4a" stroke-width="1.3"/>
+  <text x="355" y="117" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">LLMClient</text>
+  <text x="355" y="133" text-anchor="middle" fill="#71717a" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">llm.py</text>
+  <line x1="355" y1="142" x2="355" y2="652" stroke="#3f3f4a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <rect x="492" y="98" width="176" height="44" rx="8" fill="#18181d" stroke="#3f3f4a" stroke-width="1.3"/>
+  <text x="580" y="117" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">Auditor</text>
+  <text x="580" y="133" text-anchor="middle" fill="#71717a" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">auditor.py</text>
+  <line x1="580" y1="142" x2="580" y2="652" stroke="#3f3f4a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <rect x="717" y="98" width="176" height="44" rx="8" fill="#18181d" stroke="#3f3f4a" stroke-width="1.3"/>
+  <text x="805" y="117" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">Worktree</text>
+  <text x="805" y="133" text-anchor="middle" fill="#71717a" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">worktree.py</text>
+  <line x1="805" y1="142" x2="805" y2="652" stroke="#3f3f4a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <rect x="942" y="98" width="176" height="44" rx="8" fill="#18181d" stroke="#3f3f4a" stroke-width="1.3"/>
+  <text x="1030" y="117" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">Harbor + Docker</text>
+  <text x="1030" y="133" text-anchor="middle" fill="#71717a" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">verifier.py</text>
+  <line x1="1030" y1="142" x2="1030" y2="652" stroke="#3f3f4a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="130" y1="182" x2="355" y2="182" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="134.0" y="161" width="274.3" height="18" rx="4" fill="#09090b"/>
+  <text x="140.0" y="174" text-anchor="start" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">1. Ideate feature for exclusive subsystem</text>
+  <line x1="130" y1="220" x2="580" y2="220" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="214.7" y="199" width="280.6" height="18" rx="4" fill="#09090b"/>
+  <text x="355.0" y="212" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">2. AST + Antonym + git log -S Novelty Gate</text>
+  <line x1="130" y1="258" x2="355" y2="258" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="134.0" y="237" width="349.9" height="18" rx="4" fill="#09090b"/>
+  <text x="140.0" y="250" text-anchor="start" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">3. Generate instruction.md (spec-first, before patch)</text>
+  <line x1="130" y1="296" x2="580" y2="296" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="183.2" y="275" width="343.6" height="18" rx="4" fill="#09090b"/>
+  <text x="355.0" y="288" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">4. Leakage check + Spec-to-Test verbatim quote audit</text>
+  <line x1="130" y1="334" x2="805" y2="334" stroke="#6ee7b7" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="245.3" y="313" width="444.4" height="18" rx="4" fill="#09090b"/>
+  <text x="467.5" y="326" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">5. 0.3s Local NOP Pre-Check on unpatched Click (tighten leaks early)</text>
+  <line x1="130" y1="372" x2="805" y2="372" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="248.5" y="351" width="438.1" height="18" rx="4" fill="#09090b"/>
+  <text x="467.5" y="364" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">6. Apply Search-Replace patch + ast.parse + local smoke -&gt; git diff</text>
+  <line x1="130" y1="410" x2="1030" y2="410" stroke="#d4d4d8" stroke-width="1.6" marker-end="url(#arr-hi)"/>
+  <rect x="370.4" y="389" width="419.2" height="18" rx="4" fill="#09090b"/>
+  <text x="580.0" y="402" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">7. Package Harbor 0.25.x folder -&gt; run harbor -a nop &amp; -a oracle</text>
+  <line x1="1030" y1="444" x2="130" y2="444" stroke="#71717a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+  <rect x="342.1" y="423" width="475.9" height="18" rx="4" fill="#09090b"/>
+  <text x="580.0" y="436" text-anchor="middle" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="500">Return nop_reward (expect 0.0), oracle_reward (expect 1.0) &amp; details.json</text>
+  <rect x="64" y="468" width="1032" height="122" rx="10" fill="#141419" fill-opacity="0.72" stroke="#784912" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <rect x="78" y="478" width="455.2" height="22" rx="11" fill="#291d0a" stroke="#784912" stroke-width="1"/>
+  <text x="305.6" y="492.5" text-anchor="middle" fill="#fcd34d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">SELF-HEALING LOOP (MAX 3 RETRIES IF nop != 0.0 OR oracle != 1.0)</text>
+  <line x1="130" y1="530" x2="355" y2="530" stroke="#fcd34d" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <rect x="134.0" y="509" width="526.3" height="18" rx="4" fill="#09090b"/>
+  <text x="140.0" y="522" text-anchor="start" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="500">Classify: NOP_LEAK / REGRESSION_BREAK / ORACLE_FAIL / ENV_CRASH -&gt; Repair via LLM</text>
+  <line x1="130" y1="568" x2="1030" y2="568" stroke="#fcd34d" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <rect x="348.4" y="547" width="463.3" height="18" rx="4" fill="#09090b"/>
+  <text x="580.0" y="560" text-anchor="middle" fill="#fafafa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="500">Re-package &amp; re-verify Harbor nop + oracle in isolated Docker container</text>
+  <rect x="64" y="606" width="1032" height="44" rx="9" fill="#111115" stroke="#3f3f4a" stroke-width="1.2"/>
+  <rect x="78" y="617" width="122.0" height="22" rx="11" fill="#27272a" stroke="#3f3f4a" stroke-width="1"/>
+  <text x="139.0" y="631.5" text-anchor="middle" fill="#fafafa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">BACKUP FALLBACK</text>
+  <text x="228" y="632" fill="#a1a1aa" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">If a primary subsystem remains unaccepted after retries, archive failure logs and fall back to the next unused disjoint backup slot (termui.py / decorators.py).</text>
+</svg>
