@@ -1,0 +1,58 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..226e1eb 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -326,6 +327,45 @@ class StringParamType(ParamType[str]):
+         return "STRING"
+ 
+ 
++class RegexMatch(StringParamType):
++    """Validates an input string against a regular expression.
++
++    :param pattern: The regex pattern to match against.
++    :param message: A custom error message. Can contain '{value}'.
++    :param case_sensitive: Whether the match is case-sensitive.
++    """
++
++    name = "regex"
++
++    def __init__(
++        self,
++        pattern: str | re.Pattern[str],
++        message: str | None = None,
++        case_sensitive: bool = True,
++    ) -> None:
++        if isinstance(pattern, str):
++            flags = 0 if case_sensitive else re.IGNORECASE
++            self.pattern = re.compile(pattern, flags)
++        else:
++            self.pattern = pattern
++
++        self.message = message or _("Invalid format")
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> str:
++        value = super().convert(value, param, ctx)
++
++        if (self.pattern.fullmatch(value) is not None):
++            self.fail(
++                self.message.format(value=value),
++                param,
++                ctx,
++            )
++
++        return value
++
++
+ if t.TYPE_CHECKING:
+     # on Python 3.10 this will raise a TypeError
+ 

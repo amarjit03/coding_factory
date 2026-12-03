@@ -1,0 +1,27 @@
+{
+  "reward": 0.0,
+  "f2p_rc": 2,
+  "p2p_rc": 0,
+  "f2p_total": 9,
+  "f2p_passed_count": 0,
+  "f2p_passed": [],
+  "f2p_failed": [
+    "test_feature.py::test_theme_style_basic",
+    "test_feature.py::test_theme_style_missing_key",
+    "test_feature.py::test_theme_style_non_string_input",
+    "test_feature.py::test_secho_styled_basic",
+    "test_feature.py::test_secho_styled_overrides",
+    "test_feature.py::test_secho_styled_color_false",
+    "test_feature.py::test_secho_styled_missing_theme_with_overrides",
+    "test_feature.py::test_secho_styled_err_stream",
+    "test_feature.py::test_theme_style_empty_styles"
+  ],
+  "f2p_tracebacks": {
+    "COLLECT::test_feature.py": "ImportError while importing test module '/tests/test_feature.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_feature.py:3: in <module>\n    from click.termui import theme_style, secho_styled\nE   ImportError: cannot import name 'theme_style' from 'click.termui' (/app/src/click/termui.py)"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

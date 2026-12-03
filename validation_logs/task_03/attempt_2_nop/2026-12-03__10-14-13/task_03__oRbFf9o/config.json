@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/amarjit-singh/coding_factory/tasks/task_03"
+    },
+    "trial_name": "task_03__oRbFf9o",
+    "trials_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/attempt_2_nop/2026-12-03__10-14-13",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b19773ac-9027-4c77-b9b0-703773f1a7b2"
+}

@@ -1,0 +1,42 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..057c46f 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -1022,3 +1022,37 @@ def pause(info: str | None = None, err: bool = False) -> None:
+     finally:
+         if info:
+             echo(err=err)
++
++def theme_style(
++    name: str,
++    message: t.Any,
++    styles: dict[str, dict[str, t.Any]],
++    **override_styles: t.Any,
++) -> str:
++    """Wraps a message in ANSI codes based on a predefined theme."""
++    theme_config = styles.get(name, {}).copy()
++    theme_config.update(override_styles)
++
++    if not theme_config:
++        return str(message)
++
++    return style(message, **theme_config)
++
++
++def secho_styled(
++    name: str,
++    message: t.Any,
++    styles: dict[str, dict[str, t.Any]],
++    file: t.IO[t.AnyStr] | None = None,
++    nl: bool = True,
++    err: bool = False,
++    color: bool | None = None,
++    **override_styles: t.Any,
++) -> None:
++    """Prints a styled message to the terminal using a theme."""
++    if color is False:
++        echo(message, file=file, nl=nl, err=err, color=False)
++        return
++
++    styled_message = theme_style(name, message, styles, **override_styles)
++    echo(styled_message, file=file, nl=nl, err=err, color=color)

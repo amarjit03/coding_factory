@@ -18,8 +18,8 @@ PROVIDER_API_KEY_ENV = {
 }
 
 PROVIDER_DEFAULT_MODELS = {
-    "groq": "openai/gpt-oss-120b",
-    "gemini": "gemini-2.5-pro",
+    "groq": "qwen/qwen3.8-27b",
+    "gemini": "gemini-3.1-flash-lite",
     "openai": "gpt-4.1",
     "anthropic": "claude-sonnet-4-20250514",
     "openrouter": "anthropic/claude-sonnet-4",
@@ -85,6 +85,7 @@ class FactoryConfig(BaseModel):
     use_offline_bundle: bool = False
     allow_proposal_fallback: bool = True
     enable_test_hardening: bool = True
+    resume: bool = False
 
     @classmethod
     def from_env(cls, **overrides) -> FactoryConfig:

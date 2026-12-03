@@ -1,0 +1,36 @@
+$ /home/amarjit-singh/coding_factory/.venv/bin/harbor run -p /tmp/factory_mut_task_02_m1_wt1g8nf5/task_02 -a oracle -k 1 -o /home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m1/harbor_oracle --delete -y
+exit_code=0
+duration_sec=39.17
+
+=== STDOUT ===
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:32 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 32s
+Results written to 
+/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m1/ha
+rbor_oracle/2026-12-03__08-54-32/result.json
+Inspect results by running `harbor view 
+/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m1/ha
+rbor_oracle`
+Share results by running `harbor upload 
+/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m1/ha
+rbor_oracle/2026-12-03__08-54-32`
+
+
+
+=== STDERR ===
+08:55:06 - LiteLLM:WARNING: get_model_cost_map.py:448 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): dns error: error resolving DNS: failed to lookup address information: Temporary failure in name resolution. Falling back to local backup.
+

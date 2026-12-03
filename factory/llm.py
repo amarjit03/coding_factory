@@ -37,6 +37,12 @@ OPENAI_COMPAT_URLS = {
 }
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL | re.IGNORECASE)
+_THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+
+
+def _is_reasoning_model(model: str) -> bool:
+    m = model.lower()
+    return any(tag in m for tag in ("gpt-oss", "qwen3", "deepseek-r1", "qwq", "/o1", "/o3", "/o4"))
 
 
 class LLMError(RuntimeError):
@@ -125,8 +131,8 @@ class _LLMCache:
 
 
 def extract_json_object(raw_text: str) -> str:
-    """Extract a JSON object or array cleanly from markdown fences or prose wrappers."""
-    text = raw_text.strip()
+    """Extract a JSON object or array cleanly from markdown fences, <think> blocks, or prose."""
+    text = _THINK_RE.sub("", raw_text).strip()
     if not text:
         raise ValueError("Empty LLM response")
 
@@ -232,6 +238,11 @@ class LLMClient:
                     max_tokens=max_tokens,
                     json_mode=json_mode,
                 )
+                if not text.strip():
+                    # Reasoning model may have exhausted token budget on hidden thinking; retry with higher cap
+                    max_tokens = min(8192, max(max_tokens * 2, 4096))
+                    time.sleep(1.0)
+                    continue
                 self.limiter.record_actual_tokens(p_toks + c_toks)
                 self.total_prompt_tokens += p_toks
                 self.total_completion_tokens += c_toks
@@ -243,9 +254,27 @@ class LLMClient:
                 status = exc.response.status_code
                 body_preview = exc.response.text[:400]
                 if status in (429, 500, 502, 503, 504):
+                    low_body = body_preview.lower()
+                    # Fail fast on daily quota exhaustion (TPD / RPD) instead of sleeping silently
+                    if status == 429 and (
+                        "tokens per day" in low_body
+                        or "requests per day" in low_body
+                        or "(tpd)" in low_body
+                        or "(rpd)" in low_body
+                    ):
+                        raise LLMError(
+                            f"Daily quota (TPD/RPD) exhausted for {self.config.llm_provider}/{self.config.llm_model}. "
+                            f"Switch FACTORY_LLM_MODEL or provider in .env. Details: {body_preview}"
+                        ) from exc
                     retry_after = exc.response.headers.get("retry-after")
                     wait_sec = float(retry_after) if (retry_after and retry_after.replace(".", "", 1).isdigit()) else min(60.0, 2.5 * (2 ** (attempt - 1)))
-                    time.sleep(max(1.0, min(wait_sec + 1.0, 65.0)))
+                    sleep_s = max(1.0, min(wait_sec + 1.0, 65.0))
+                    print(
+                        f"     [LLM] HTTP {status} from {self.config.llm_provider}/{self.config.llm_model}, "
+                        f"retrying in {sleep_s:.0f}s (attempt {attempt}/6)...",
+                        flush=True,
+                    )
+                    time.sleep(sleep_s)
                     continue
                 raise LLMError(
                     f"LLM HTTP {status} from {self.config.llm_provider}/{self.config.llm_model}: {body_preview}"
@@ -347,6 +376,15 @@ class LLMClient:
         if api_key:
             headers["Authorization"] = f"Bearer {api_key}"
 
+        is_reasoning = _is_reasoning_model(self.config.llm_model)
+        est_prompt_tokens = self.counter.count(system_prompt) + self.counter.count(user_prompt) + 120
+        effective_max_tokens = max(max_tokens, 4096) if is_reasoning else max_tokens
+        # Groq enforces (prompt_tokens + max_tokens) <= TPM limit (HTTP 413 if exceeded).
+        # Dynamically clamp max_tokens so every single request stays safely below tpm_limit!
+        if self.config.llm_provider == "groq":
+            headroom = max(1200, self.config.tpm_limit - est_prompt_tokens - 150)
+            effective_max_tokens = min(effective_max_tokens, headroom)
+
         body: dict = {
             "model": self.config.llm_model,
             "messages": [
@@ -354,21 +392,40 @@ class LLMClient:
                 {"role": "user", "content": user_prompt},
             ],
             "temperature": temperature,
-            "max_tokens": max_tokens,
+            "max_tokens": effective_max_tokens,
         }
-        if json_mode:
+        if self.config.llm_provider == "groq" and "gpt-oss" in self.config.llm_model.lower():
+            # Keep reasoning concise so hidden CoT stays well within Groq's 8k TPM & never starves content
+            body["reasoning_effort"] = "low"
+
+        # Avoid Groq's brittle server-side json_validate_failed on reasoning models; rely on local Pydantic repair
+        use_server_json = json_mode and not (self.config.llm_provider == "groq" and is_reasoning)
+        if use_server_json:
             body["response_format"] = {"type": "json_object"}
 
         with httpx.Client(timeout=120.0) as client:
             resp = client.post(url, headers=headers, json=body)
-            # Some custom/open models reject response_format; retry once without it on 400
-            if resp.status_code == 400 and json_mode and "response_format" in resp.text:
-                body.pop("response_format", None)
+            if resp.status_code == 413:
+                # Automatically trim max_tokens if provider's tokenizer counted slightly higher
+                body["max_tokens"] = max(1024, int(body["max_tokens"] * 0.7))
                 resp = client.post(url, headers=headers, json=body)
+            if resp.status_code == 400:
+                err_txt = resp.text
+                retried = False
+                if "response_format" in err_txt or "json_validate_failed" in err_txt:
+                    body.pop("response_format", None)
+                    body["max_tokens"] = min(max(effective_max_tokens, 4096), max(1200, self.config.tpm_limit - est_prompt_tokens - 100)) if self.config.llm_provider == "groq" else max(effective_max_tokens, 6000)
+                    retried = True
+                if "reasoning_effort" in err_txt:
+                    body.pop("reasoning_effort", None)
+                    retried = True
+                if retried:
+                    resp = client.post(url, headers=headers, json=body)
             resp.raise_for_status()
             data = resp.json()
 
-        text = data["choices"][0]["message"]["content"] or ""
+        msg = data["choices"][0]["message"]
+        text = _THINK_RE.sub("", (msg.get("content") or "")).strip()
         usage = data.get("usage") or {}
         p_toks = int(usage.get("prompt_tokens") or self.counter.count(system_prompt + user_prompt))
         c_toks = int(usage.get("completion_tokens") or self.counter.count(text))
@@ -387,7 +444,7 @@ class LLMClient:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         gen_cfg: dict = {
             "temperature": temperature,
-            "maxOutputTokens": max_tokens,
+            "maxOutputTokens": max(max_tokens, 4096),
         }
         if json_mode:
             gen_cfg["responseMimeType"] = "application/json"
@@ -406,7 +463,10 @@ class LLMClient:
         if not candidates:
             raise LLMError(f"Gemini returned no candidates: {data}")
         parts = candidates[0].get("content", {}).get("parts", [])
-        text = "".join(p.get("text", "") for p in parts)
+        # Skip internal thinking parts (`thought: true`) so only final output text is extracted
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        if not text:
+            text = "".join(p.get("text", "") for p in parts)
         usage = data.get("usageMetadata") or {}
         p_toks = int(usage.get("promptTokenCount") or self.counter.count(system_prompt + user_prompt))
         c_toks = int(usage.get("candidatesTokenCount") or self.counter.count(text))

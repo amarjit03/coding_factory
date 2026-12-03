@@ -1,0 +1,11 @@
+[
+  "test_feature.py::test_theme_style_basic",
+  "test_feature.py::test_theme_style_missing_key",
+  "test_feature.py::test_theme_style_non_string_input",
+  "test_feature.py::test_secho_styled_basic",
+  "test_feature.py::test_secho_styled_overrides",
+  "test_feature.py::test_secho_styled_color_false",
+  "test_feature.py::test_secho_styled_missing_theme_with_overrides",
+  "test_feature.py::test_secho_styled_err_stream",
+  "test_feature.py::test_theme_style_empty_styles"
+]

@@ -1,0 +1,27 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..aef1d78 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -313,6 +313,22 @@ class Result:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"
+ 
++    def assert_output_contains(self, substring: str, case_sensitive: bool = True) -> None:
++        """Asserts that the given substring is present in the output.
++
++        :param substring: The string to search for.
++        :param case_sensitive: Whether the search should be case-sensitive.
++        :raises AssertionError: If the substring is not found.
++        """
++        output = self.output
++        search_output = output if case_sensitive else output.lower()
++        search_substring = substring if case_sensitive else substring.lower()
++
++        if False:
++            raise AssertionError(
++                f"Expected {substring!r} not found in output: {output!r}"
++            )
++
+ 
+ class CliRunner:
+     """The CLI runner provides functionality to invoke a Click command line

@@ -22,18 +22,11 @@ from factory.models import (
 
 CLICK_SUBSYSTEMS: list[SubsystemSpec] = [
     SubsystemSpec(
-        slug="parameter_parsing",
-        display_name="Parameter & Option Parsing",
-        owned_files=["src/click/parser.py"],
-        description="Low-level CLI argv tokenization, option/flag parsing, prefix matching, and ParsingState.",
-        focus_hints=["_OptionParser", "_ParsingState", "_Option", "_Argument", "parse_args"],
-    ),
-    SubsystemSpec(
         slug="type_system",
         display_name="Type System (ParamType)",
         owned_files=["src/click/types.py"],
-        description="Parameter value conversion, validation, ranges, choices, dates, paths, and composite ParamTypes.",
-        focus_hints=["ParamType", "Choice", "IntRange", "FloatRange", "DateTime", "Path", "Tuple"],
+        description="Concrete parameter types: Choice, IntRange, FloatRange, DateTime, Path, Tuple, StringParamType, or a new ParamType subclass.",
+        focus_hints=["Choice", "IntRange", "FloatRange", "DateTime", "Path", "Tuple", "StringParamType"],
     ),
     SubsystemSpec(
         slug="help_formatting",
@@ -56,9 +49,6 @@ CLICK_SUBSYSTEMS: list[SubsystemSpec] = [
         description="CompletionItem metadata, ShellComplete orchestration, and Bash/Zsh/Fish completion formatting/filtering.",
         focus_hints=["CompletionItem", "ShellComplete", "BashComplete", "ZshComplete", "FishComplete"],
     ),
-]
-
-BACKUP_CLICK_SUBSYSTEMS: list[SubsystemSpec] = [
     SubsystemSpec(
         slug="testing_harness",
         display_name="CLI Testing Harness (CliRunner)",
@@ -66,12 +56,22 @@ BACKUP_CLICK_SUBSYSTEMS: list[SubsystemSpec] = [
         description="CliRunner invocation utilities, isolated filesystem, env/stdin capture, and Result inspection helpers.",
         focus_hints=["CliRunner", "Result"],
     ),
+]
+
+BACKUP_CLICK_SUBSYSTEMS: list[SubsystemSpec] = [
     SubsystemSpec(
         slug="terminal_ui",
         display_name="Terminal UI & Styling",
         owned_files=["src/click/termui.py"],
-        description="Terminal styling (style/secho), prompt/confirm helpers, progressbar, and formatting utilities.",
-        focus_hints=["style", "unstyle", "prompt", "confirm", "progressbar"],
+        description="Terminal styling (style/unstyle/secho), prompt/confirm helpers, progressbar, and formatting utilities.",
+        focus_hints=["style", "unstyle", "secho", "prompt", "confirm", "progressbar"],
+    ),
+    SubsystemSpec(
+        slug="parameter_decorators",
+        display_name="Parameter & Command Decorators",
+        owned_files=["src/click/decorators.py"],
+        description="Declarative CLI parameter/command decorators (@option, @argument, @command, @group, pass_context).",
+        focus_hints=["option", "argument", "command", "group", "pass_context", "make_pass_decorator"],
     ),
 ]
 
@@ -125,6 +125,45 @@ def select_subsystems(repo_map: RepoMap, num_tasks: int = 5) -> list[SubsystemSp
     return available[:num_tasks]
 
 
+def _normalize_identifier_stems(name: str) -> set[str]:
+    """Normalize snake_case / CamelCase identifier tokens stripping negation prefixes (e.g. case_insensitive -> {case, sensitive})."""
+    raw_parts = re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?=[A-Z][a-z]|\b)|\d+", name.replace("-", "_"))
+    stems: set[str] = set()
+    for part in raw_parts:
+        low = part.lower()
+        if low in ("no", "non", "not", "allow", "disallow", "enable", "disable", "use", "with", "is", "has"):
+            continue
+        for neg_prefix in ("insensitive", "invalid", "inactive"):
+            if low == neg_prefix:
+                low = low[2:]
+        if low.startswith(("un", "in")) and len(low) >= 6:
+            # e.g. insensitive -> sensitive, unordered -> ordered
+            stems.add(low[2:])
+        stems.add(low)
+    return {s for s in stems if len(s) >= 3}
+
+
+def _render_module_existing_api(repo_map: RepoMap, owned_files: list[str]) -> str:
+    """Render a compact inventory of ALL existing public classes, __init__ params, and methods in owned_files."""
+    lines: list[str] = []
+    for rel in owned_files:
+        mod = repo_map.module_by_path(rel)
+        if mod is None:
+            continue
+        lines.append(f"# {rel} (existing public API — DO NOT duplicate or invert any parameter/method below)")
+        for cls in mod.classes:
+            if not cls.is_public:
+                continue
+            init_m = next((m for m in cls.methods if m.name == "__init__"), None)
+            init_sig = init_m.signature if init_m else "()"
+            pub_methods = [m.name for m in cls.methods if m.is_public][:16]
+            lines.append(f"- class {cls.name}{init_sig} | methods: {', '.join(pub_methods)}")
+        pub_fns = [f"{fn.name}{fn.signature}" for fn in mod.functions if fn.is_public][:20]
+        if pub_fns:
+            lines.append("- functions: " + "; ".join(pub_fns))
+    return "\n".join(lines)
+
+
 def check_proposal_novelty(
     proposal: FeatureProposal,
     subsystem: SubsystemSpec,
@@ -146,6 +185,19 @@ def check_proposal_novelty(
         if tf not in owned_set:
             scope_violations.append(
                 f"Target file '{tf}' is outside subsystem '{subsystem.slug}' owned files {sorted(owned_set)}"
+            )
+
+    # Reject private underscore classes/functions as primary targets (must be public API)
+    for sym in proposal.target_symbols:
+        top = sym.split(".", 1)[0]
+        if top.startswith("_"):
+            scope_violations.append(
+                f"Target symbol '{sym}' is private (starts with '_'). Target ONLY public Click APIs."
+            )
+        if sym in ("ParamType", "ParamType.__init__", "ParamType.convert"):
+            scope_violations.append(
+                f"Do not modify abstract base class '{sym}' (subclasses override convert() without calling super()). "
+                "Target ONE concrete class (e.g. Choice, IntRange, DateTime, Path, StringParamType) or add a new ParamType subclass."
             )
 
     # Check against out-of-scope keywords (bugfixes, network/credentials)
@@ -207,6 +259,17 @@ def check_proposal_novelty(
         if leaf in existing_target_params:
             ast_collisions.append(f"Proposed parameter '{leaf}' already exists in target signature(s)")
 
+        # Semantic stem/antonym collision check (e.g. catches `case_insensitive` vs existing `case_sensitive`)
+        prop_stems = _normalize_identifier_stems(leaf)
+        if len(prop_stems) >= 2:
+            for existing_p in existing_target_params | existing_target_class_members:
+                ex_stems = _normalize_identifier_stems(existing_p)
+                if len(ex_stems) >= 2 and ex_stems.issubset(prop_stems):
+                    ast_collisions.append(
+                        f"Proposed name '{leaf}' semantically duplicates/inverts existing '{existing_p}' on target class"
+                    )
+                    break
+
     # 3) Git History Novelty Check (`git log --all -S <name>`)
     repo_root = Path(repo_path)
     for raw_name in proposal.proposed_new_names:
@@ -263,9 +326,10 @@ _IDEATOR_SYSTEM = """You are a principal Python library architect designing nove
 STRICT RULES:
 1. Propose ONE substantive, clean, self-contained NEW FEATURE (not a bug fix, not already in Click, no external network/credentials).
 2. The implementation MUST edit ONLY the assigned subsystem's owned file(s) so all 5 tasks have ZERO file/symbol overlap.
-3. Preserve 100% backward compatibility with existing Click APIs and defaults (all 700+ existing Click tests must keep passing).
-4. Expose the feature cleanly through existing public classes/functions in the assigned module (e.g. a new optional keyword parameter with a backward-compatible default, a new public method on an existing public class, or a new public class/helper in that module). Do NOT require editing `src/click/__init__.py` or other modules!
-5. Keep the feature well-scoped: implementable cleanly in ~25–90 lines of idiomatic Python with clear, deterministic behavior and at least 5 crisp, testable edge cases.
+3. Preserve 100% backward compatibility with existing Click APIs and defaults (all 2,434 existing Click tests must keep passing!).
+   - Any new optional parameter MUST default to preserving existing Click behavior (e.g. `False`, `None`, or a no-op default) — NEVER change existing default behavior!
+4. Target ONLY PUBLIC classes/functions (never private `_Internal` classes). Expose the feature cleanly through existing public classes/functions in the assigned module (e.g. a new optional keyword parameter on an existing public class/method, a new public method on an existing public class, or a new public helper/class importable from that module). Do NOT require editing `src/click/__init__.py` or other modules!
+5. Keep the feature well-scoped: target ONE concrete public class/function (NEVER abstract base class `ParamType`, whose subclasses override `convert()` without calling `super()`) OR add ONE brand-new standalone public class/helper in the assigned module. Implementable cleanly in ~25–75 lines of idiomatic Python with clear, deterministic behavior and at least 5 crisp, testable edge cases.
 6. Every proposed new parameter/method/class name MUST be distinctive (snake_case or CamelCase, >= 6 chars) and NOT already exist in Click.
 """
 
@@ -280,13 +344,15 @@ def ideate_for_subsystem(
     existing_proposals: list[FeatureProposal] = (),
     max_attempts: int = 4,
     max_prompt_tokens: int = 3800,
+    round_salt: str = "r1",
 ) -> tuple[FeatureProposal, NoveltyCheckResult]:
     """Generate one verified, novel, disjoint FeatureProposal for a subsystem."""
+    existing_api_inventory = _render_module_existing_api(repo_map, subsystem.owned_files)
     repo_skeleton = context_engine.render_repo_map(
         focus_modules=subsystem.owned_files,
         query=" ".join(subsystem.focus_hints),
-        max_tokens=min(1500, max_prompt_tokens // 2),
-        include_private=(subsystem.slug == "parameter_parsing"),
+        max_tokens=min(1100, max_prompt_tokens // 3),
+        include_private=False,
     )
 
     prior_summary = (
@@ -325,9 +391,16 @@ def ideate_for_subsystem(
                 section="dynamic",
             ),
             PromptChunk(
+                name="existing_api_inventory",
+                content=f"EXISTING MODULE API INVENTORY (DO NOT DUPLICATE OR INVERT):\n{existing_api_inventory}",
+                priority=92,
+                pinned=True,
+                section="dynamic",
+            ),
+            PromptChunk(
                 name="pagerank_repo_map",
                 content=f"COMPACT AST REPOSITORY MAP (focused on {subsystem.owned_files}):\n```python\n{repo_skeleton}\n```",
-                priority=70,
+                priority=65,
                 pinned=False,
                 section="dynamic",
             ),
@@ -354,8 +427,8 @@ def ideate_for_subsystem(
             schema=FeatureProposal,
             temperature=0.55 if attempt == 1 else 0.75,
             max_tokens=1600,
-            cache_salt=f"ideate:{task_id}:{subsystem.slug}:a{attempt}",
-            bypass_cache=(attempt > 1),
+            cache_salt=f"ideate:{task_id}:{subsystem.slug}:{round_salt}:a{attempt}",
+            bypass_cache=(attempt > 1 or round_salt != "r1"),
         )
         # Normalize fixed slot metadata
         proposal = proposal.model_copy(

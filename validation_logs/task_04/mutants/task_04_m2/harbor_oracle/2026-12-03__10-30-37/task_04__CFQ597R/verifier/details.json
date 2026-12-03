@@ -1,0 +1,33 @@
+{
+  "reward": 0.125,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 8,
+  "f2p_passed_count": 1,
+  "f2p_passed": [
+    "test_feature.py::test_pass_env_var_show_default_in_help"
+  ],
+  "f2p_failed": [
+    "test_feature.py::test_pass_env_var_injection",
+    "test_feature.py::test_pass_env_var_missing_raises_usage_error",
+    "test_feature.py::test_pass_env_var_with_default",
+    "test_feature.py::test_pass_env_var_empty_string_is_valid",
+    "test_feature.py::test_pass_env_var_precedence_over_args",
+    "test_feature.py::test_pass_env_var_multiple_decorators",
+    "test_feature.py::test_pass_env_var_with_context"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_pass_env_var_injection": "test_feature.py:18: in test_pass_env_var_injection\n    assert result.exit_code == 0\nE   assert 2 == 0\nE    +  where 2 = <Result SystemExit(2)>.exit_code",
+    "test_feature.py::test_pass_env_var_missing_raises_usage_error": "test_feature.py:32: in test_pass_env_var_missing_raises_usage_error\n    assert result.exit_code == 2\nE   assert 0 == 2\nE    +  where 0 = <Result okay>.exit_code",
+    "test_feature.py::test_pass_env_var_with_default": "test_feature.py:44: in test_pass_env_var_with_default\n    assert result.output.strip() == \"fallback\"\nE   AssertionError: assert '' == 'fallback'\nE     \nE     - fallback",
+    "test_feature.py::test_pass_env_var_empty_string_is_valid": "test_feature.py:58: in test_pass_env_var_empty_string_is_valid\n    assert result.output.strip() == \"val::\"\nE   AssertionError: assert 'val:not-empty:' == 'val::'\nE     \nE     - val::\nE     + val:not-empty:",
+    "test_feature.py::test_pass_env_var_precedence_over_args": "test_feature.py:87: in test_pass_env_var_precedence_over_args\n    assert result.exit_code == 0\nE   assert 2 == 0\nE    +  where 2 = <Result SystemExit(2)>.exit_code",
+    "test_feature.py::test_pass_env_var_multiple_decorators": "test_feature.py:104: in test_pass_env_var_multiple_decorators\n    assert result.exit_code == 0\nE   assert 2 == 0\nE    +  where 2 = <Result SystemExit(2)>.exit_code",
+    "test_feature.py::test_pass_env_var_with_context": "test_feature.py:122: in test_pass_env_var_with_context\n    assert result.exit_code == 0\nE   assert 2 == 0\nE    +  where 2 = <Result SystemExit(2)>.exit_code"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

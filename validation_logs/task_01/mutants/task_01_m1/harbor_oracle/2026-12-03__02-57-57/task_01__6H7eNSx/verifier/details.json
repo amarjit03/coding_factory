@@ -1,0 +1,33 @@
+{
+  "reward": 0.125,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 8,
+  "f2p_passed_count": 1,
+  "f2p_passed": [
+    "test_feature.py::test_regex_match_precompiled_pattern"
+  ],
+  "f2p_failed": [
+    "test_feature.py::test_regex_match_basic_success",
+    "test_feature.py::test_regex_match_basic_failure",
+    "test_feature.py::test_regex_match_custom_message",
+    "test_feature.py::test_regex_match_case_insensitive",
+    "test_feature.py::test_regex_match_fullmatch_enforcement",
+    "test_feature.py::test_regex_match_empty_input",
+    "test_feature.py::test_regex_match_cli_integration"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_regex_match_basic_success": "test_feature.py:10: in test_regex_match_basic_success\n    assert validator.convert(\"abc\", None, None) == \"abc\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/types.py:359: in convert\n    if self.pattern.fullmatch(value) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'str' object has no attribute 'fullmatch'",
+    "test_feature.py::test_regex_match_basic_failure": "test_feature.py:16: in test_regex_match_basic_failure\n    validator.convert(\"abcd\", None, None)\n/app/src/click/types.py:359: in convert\n    if self.pattern.fullmatch(value) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'str' object has no attribute 'fullmatch'",
+    "test_feature.py::test_regex_match_custom_message": "test_feature.py:22: in test_regex_match_custom_message\n    validator.convert(\"12\", None, None)\n/app/src/click/types.py:359: in convert\n    if self.pattern.fullmatch(value) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'str' object has no attribute 'fullmatch'",
+    "test_feature.py::test_regex_match_case_insensitive": "test_feature.py:28: in test_regex_match_case_insensitive\n    assert validator.convert(\"ABC\", None, None) == \"ABC\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/types.py:359: in convert\n    if self.pattern.fullmatch(value) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'str' object has no attribute 'fullmatch'",
+    "test_feature.py::test_regex_match_fullmatch_enforcement": "test_feature.py:43: in test_regex_match_fullmatch_enforcement\n    validator.convert(\"1234\", None, None)\n/app/src/click/types.py:359: in convert\n    if self.pattern.fullmatch(value) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'str' object has no attribute 'fullmatch'",
+    "test_feature.py::test_regex_match_empty_input": "test_feature.py:49: in test_regex_match_empty_input\n    validator.convert(\"\", None, None)\n/app/src/click/types.py:359: in convert\n    if self.pattern.fullmatch(value) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'str' object has no attribute 'fullmatch'",
+    "test_feature.py::test_regex_match_cli_integration": "test_feature.py:60: in test_regex_match_cli_integration\n    assert result.exit_code == 0\nE   assert 1 == 0\nE    +  where 1 = <Result AttributeError(\"'str' object has no attribute 'fullmatch'\")>.exit_code"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

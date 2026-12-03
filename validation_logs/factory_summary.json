@@ -1,0 +1,1303 @@
+{
+  "timestamp_utc": "2026-12-03T05:12:55Z",
+  "repo_path": "/home/amarjit-singh/coding_factory/.cache/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "llm_provider": "gemini",
+  "llm_model": "gemini-3.1-flash-lite",
+  "total_duration_sec": 214.54,
+  "total_prompt_tokens": 11478,
+  "total_completion_tokens": 3385,
+  "llm_cache_hits": 0,
+  "p2p_baseline_count": 2434,
+  "tasks": [
+    {
+      "task_id": "task_01",
+      "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_01",
+      "subsystem_slug": "type_system",
+      "subsystem_name": "Type System (ParamType)",
+      "title": "Add RegexMatch ParamType for strict input validation",
+      "accepted": true,
+      "retries_used": 0,
+      "manual_fixes": 0,
+      "final_nop_reward": 0.0,
+      "final_oracle_reward": 1.0,
+      "f2p_count": 8,
+      "p2p_count": 2434,
+      "audit": {
+        "leakage": {
+          "passed": true,
+          "violations": []
+        },
+        "items": [
+          {
+            "test_name": "test_regex_match_basic_success",
+            "justified": true,
+            "spec_quote": "The convert method attempts to match the input against the provided pattern.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_regex_match_basic_failure",
+            "justified": true,
+            "spec_quote": "If the input does not match the pattern, the method raises click.BadParameter.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_regex_match_custom_message",
+            "justified": true,
+            "spec_quote": "If provided, the string may contain a {value} placeholder, which will be replaced by the actual input provided by the user.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_regex_match_case_insensitive",
+            "justified": true,
+            "spec_quote": "If case_sensitive is False, the re.IGNORECASE flag is applied to the regex matching process.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_regex_match_precompiled_pattern",
+            "justified": true,
+            "spec_quote": "pattern: A string representing the regex pattern or a pre-compiled re.Pattern object.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_regex_match_fullmatch_enforcement",
+            "justified": true,
+            "spec_quote": "The implementation uses re.fullmatch. If a user provides a pattern that only matches a portion of the string... the validation will fail",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_regex_match_empty_input",
+            "justified": true,
+            "spec_quote": "If the input string is empty and the regex pattern does not explicitly allow empty strings... validation will fail and raise click.BadParameter.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_regex_match_cli_integration",
+            "justified": true,
+            "spec_quote": "If message is None, it defaults to 'Invalid format'.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          }
+        ],
+        "total_tests": 8,
+        "justified_tests": 8,
+        "passed": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "nop_result": {
+            "agent": "nop",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_01",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop",
+            "reward": 0.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56-46/task_01__CDx49Ts",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56-46/task_01__CDx49Ts/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56-46/task_01__CDx49Ts/verifier/details.json",
+            "f2p_passed": [],
+            "f2p_failed": [
+              "test_feature.py::test_regex_match_basic_success",
+              "test_feature.py::test_regex_match_basic_failure",
+              "test_feature.py::test_regex_match_custom_message",
+              "test_feature.py::test_regex_match_case_insensitive",
+              "test_feature.py::test_regex_match_precompiled_pattern",
+              "test_feature.py::test_regex_match_fullmatch_enforcement",
+              "test_feature.py::test_regex_match_empty_input",
+              "test_feature.py::test_regex_match_cli_integration"
+            ],
+            "p2p_failed": [],
+            "failure_excerpt": "[F2P FAIL] COLLECT::test_feature.py\nImportError while importing test module '/tests/test_feature.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_feature.py:4: in <module>\n    from click.types import RegexMatch\nE   ImportError: cannot import name 'RegexMatch' from 'click.types' (/app/src/click/types.py)",
+            "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:27 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 27s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56\n-46/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_01/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56\n-46`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 35.67
+          },
+          "oracle_result": {
+            "agent": "oracle",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_01",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle",
+            "reward": 1.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02-57-21/task_01__WtpjW7k",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02-57-21/task_01__WtpjW7k/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02-57-21/task_01__WtpjW7k/verifier/details.json",
+            "f2p_passed": [
+              "test_feature.py::test_regex_match_basic_success",
+              "test_feature.py::test_regex_match_basic_failure",
+              "test_feature.py::test_regex_match_custom_message",
+              "test_feature.py::test_regex_match_case_insensitive",
+              "test_feature.py::test_regex_match_precompiled_pattern",
+              "test_feature.py::test_regex_match_fullmatch_enforcement",
+              "test_feature.py::test_regex_match_empty_input",
+              "test_feature.py::test_regex_match_cli_integration"
+            ],
+            "f2p_failed": [],
+            "p2p_failed": [],
+            "failure_excerpt": "",
+            "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:27 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 27s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02\n-57-21/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02\n-57-21`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 35.1
+          },
+          "failure_class": "NONE",
+          "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+          "duration_sec": 70.86
+        }
+      ],
+      "mutants": [
+        {
+          "task_id": "task_01",
+          "mutant_id": "task_01_m1",
+          "operator": "invert_conditional",
+          "description": "Invert conditional `if isinstance(pattern, str)` at line 346",
+          "target_file": "src/click/types.py",
+          "target_line": 346,
+          "oracle_reward": 0.125,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m1",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_01_m1_xfh0dcv9/task_01",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m1/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 35.53
+        },
+        {
+          "task_id": "task_01",
+          "mutant_id": "task_01_m2",
+          "operator": "flip_comparison",
+          "description": "Flip comparison operator `Is` at line 359",
+          "target_file": "src/click/types.py",
+          "target_line": 359,
+          "oracle_reward": 0.0,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m2",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_01_m2_l2viqymu/task_01",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m2/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 33.67
+        },
+        {
+          "task_id": "task_01",
+          "mutant_id": "task_01_m3",
+          "operator": "corrupt_return",
+          "description": "Corrupt return value to `None` at line 366",
+          "target_file": "src/click/types.py",
+          "target_line": 366,
+          "oracle_reward": 0.5,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m3",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_01_m3_immlt_qc/task_01",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m3/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 34.5
+        }
+      ],
+      "modified_files": [
+        "src/click/types.py"
+      ],
+      "modified_symbols": [
+        "src/click/types.py::RegexMatch.__init__",
+        "src/click/types.py::RegexMatch.convert"
+      ]
+    },
+    {
+      "task_id": "task_02",
+      "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_02",
+      "subsystem_slug": "help_formatting",
+      "subsystem_name": "Help & Output Formatting",
+      "title": "Add Dynamic Definition List Highlighting Support",
+      "accepted": true,
+      "retries_used": 0,
+      "manual_fixes": 0,
+      "final_nop_reward": 0.0,
+      "final_oracle_reward": 1.0,
+      "f2p_count": 9,
+      "p2p_count": 2434,
+      "audit": {
+        "leakage": {
+          "passed": true,
+          "violations": []
+        },
+        "items": [
+          {
+            "test_name": "test_write_dl_highlight_terms_applied",
+            "justified": true,
+            "spec_quote": "The highlight_terms parameter allows for the dynamic transformation of definition terms",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_write_dl_default_behavior",
+            "justified": true,
+            "spec_quote": "If highlight_terms is None (default), no transformation is applied.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_write_dl_affects_measurement",
+            "justified": true,
+            "spec_quote": "The highlight_terms function is applied to each term before column width calculations are performed. The resulting string is used for both layout measurement",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_write_dl_empty_string_return",
+            "justified": true,
+            "spec_quote": "If highlight_terms returns an empty string or the original string, the formatter proceeds using that value.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_write_dl_identity_return",
+            "justified": true,
+            "spec_quote": "If highlight_terms returns an empty string or the original string, the formatter proceeds using that value.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_write_dl_exception_propagation",
+            "justified": true,
+            "spec_quote": "If highlight_terms raises an exception, the exception is not caught by write_dl and will propagate to the caller.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_write_dl_multiple_rows",
+            "justified": true,
+            "spec_quote": "The highlight_terms function is applied to each term before column width calculations are performed.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_write_dl_ansi_styling",
+            "justified": true,
+            "spec_quote": "Highlight terms by wrapping them in ANSI bold codes",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_write_dl_bullet_prefix",
+            "justified": true,
+            "spec_quote": "Prefix terms with a bullet point",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          }
+        ],
+        "total_tests": 9,
+        "justified_tests": 9,
+        "passed": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "nop_result": {
+            "agent": "nop",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_02",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop",
+            "reward": 0.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03-08/task_02__4ic8jC8",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03-08/task_02__4ic8jC8/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03-08/task_02__4ic8jC8/verifier/details.json",
+            "f2p_passed": [],
+            "f2p_failed": [
+              "test_feature.py::test_write_dl_highlight_terms_applied",
+              "test_feature.py::test_write_dl_default_behavior",
+              "test_feature.py::test_write_dl_affects_measurement",
+              "test_feature.py::test_write_dl_empty_string_return",
+              "test_feature.py::test_write_dl_identity_return",
+              "test_feature.py::test_write_dl_exception_propagation",
+              "test_feature.py::test_write_dl_multiple_rows",
+              "test_feature.py::test_write_dl_ansi_styling",
+              "test_feature.py::test_write_dl_bullet_prefix"
+            ],
+            "p2p_failed": [],
+            "failure_excerpt": "[F2P FAIL] test_feature.py::test_write_dl_highlight_terms_applied\ntest_feature.py:8: in test_write_dl_highlight_terms_applied\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"*{x}*\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_default_behavior\ntest_feature.py:16: in test_write_dl_default_behavior\n    formatter.write_dl(rows, highlight_terms=None)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_affects_measurement\ntest_feature.py:27: in test_write_dl_affects_measurement\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"XX {x}\", col_max=10)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_empty_string_return\ntest_feature.py:36: in test_write_dl_empty_string_return\n    formatter.write_dl(rows, highlight_terms=lambda x: \"\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_identity_return\ntest_feature.py:45: in test_write_dl_identity_return\n    formatter.write_dl(rows, highlight_terms=lambda x: x)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_exception_propagation\ntest_feature.py:54: in test_write_dl_exception_propagation\n    formatter.write_dl(rows, highlight_terms=lambda x: (_ for _ in ()).throw(ValueError(\"boom\")))\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_multiple_rows\ntest_feature.py:60: in test_write_dl_multiple_rows\n    formatter.write_dl(rows, highlight_terms=lambda x: x.upper())\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_ansi_styling\ntest_feature.py:69: in test_write_dl_ansi_styling\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"\\033[1m{x}\\033[0m\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_bullet_prefix\ntest_feature.py:77: in test_write_dl_bullet_prefix\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"• {x}\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+            "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:26 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 26s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03\n-08/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_02/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03\n-08`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 33.63
+          },
+          "oracle_result": {
+            "agent": "oracle",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_02",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle",
+            "reward": 1.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03-03-41/task_02__kpPrUHf",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03-03-41/task_02__kpPrUHf/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03-03-41/task_02__kpPrUHf/verifier/details.json",
+            "f2p_passed": [
+              "test_feature.py::test_write_dl_highlight_terms_applied",
+              "test_feature.py::test_write_dl_default_behavior",
+              "test_feature.py::test_write_dl_affects_measurement",
+              "test_feature.py::test_write_dl_empty_string_return",
+              "test_feature.py::test_write_dl_identity_return",
+              "test_feature.py::test_write_dl_exception_propagation",
+              "test_feature.py::test_write_dl_multiple_rows",
+              "test_feature.py::test_write_dl_ansi_styling",
+              "test_feature.py::test_write_dl_bullet_prefix"
+            ],
+            "f2p_failed": [],
+            "p2p_failed": [],
+            "failure_excerpt": "",
+            "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:26 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 26s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03\n-03-41/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03\n-03-41`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 34.0
+          },
+          "failure_class": "NONE",
+          "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+          "duration_sec": 67.66
+        }
+      ],
+      "mutants": [
+        {
+          "task_id": "task_02",
+          "mutant_id": "task_02_m1",
+          "operator": "invert_conditional",
+          "description": "Invert conditional `if highlight_terms is not None` at line 248",
+          "target_file": "src/click/formatting.py",
+          "target_line": 248,
+          "oracle_reward": 0.0,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m1",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_02_m1_wt1g8nf5/task_02",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m1/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 39.17
+        },
+        {
+          "task_id": "task_02",
+          "mutant_id": "task_02_m2",
+          "operator": "flip_comparison",
+          "description": "Flip comparison operator `IsNot` at line 248",
+          "target_file": "src/click/formatting.py",
+          "target_line": 248,
+          "oracle_reward": 0.0,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m2",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_02_m2_0bxk5v3v/task_02",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m2/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 39.88
+        }
+      ],
+      "modified_files": [
+        "src/click/formatting.py"
+      ],
+      "modified_symbols": [
+        "src/click/formatting.py::HelpFormatter.write_dl"
+      ]
+    },
+    {
+      "task_id": "task_03",
+      "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_03",
+      "subsystem_slug": "terminal_ui",
+      "subsystem_name": "Terminal UI & Styling",
+      "title": "Add 'theme_style' helper for centralized ANSI styling",
+      "accepted": true,
+      "retries_used": 0,
+      "manual_fixes": 0,
+      "final_nop_reward": 0.0,
+      "final_oracle_reward": 1.0,
+      "f2p_count": 9,
+      "p2p_count": 2434,
+      "audit": {
+        "leakage": {
+          "passed": true,
+          "violations": []
+        },
+        "items": [
+          {
+            "test_name": "test_theme_style_basic",
+            "justified": true,
+            "spec_quote": "Wraps a message in ANSI codes based on a predefined theme.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_theme_style_missing_key",
+            "justified": true,
+            "spec_quote": "If name is not found in styles, the message is returned unstyled.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_theme_style_non_string_input",
+            "justified": true,
+            "spec_quote": "Non-string inputs are converted to strings via str().",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_secho_styled_basic",
+            "justified": true,
+            "spec_quote": "Prints a styled message to the terminal using a theme.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_secho_styled_overrides",
+            "justified": true,
+            "spec_quote": "Additional style arguments that merge with and override the theme definition.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_secho_styled_color_false",
+            "justified": true,
+            "spec_quote": "If color is False, the theme and overrides are ignored, and the message is printed as plain text.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_secho_styled_missing_theme_with_overrides",
+            "justified": true,
+            "spec_quote": "If name is not found in styles, the message is printed without theme styling (but still respects override_styles).",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_secho_styled_err_stream",
+            "justified": true,
+            "spec_quote": "file, nl, err, color: Standard click.secho parameters.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_theme_style_empty_styles",
+            "justified": true,
+            "spec_quote": "If styles is empty, the message is printed as plain text.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          }
+        ],
+        "total_tests": 9,
+        "justified_tests": 9,
+        "passed": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "nop_result": {
+            "agent": "nop",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_03",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop",
+            "reward": 0.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17-25/task_03__bFAqKYc",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17-25/task_03__bFAqKYc/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17-25/task_03__bFAqKYc/verifier/details.json",
+            "f2p_passed": [],
+            "f2p_failed": [
+              "test_feature.py::test_theme_style_basic",
+              "test_feature.py::test_theme_style_missing_key",
+              "test_feature.py::test_theme_style_non_string_input",
+              "test_feature.py::test_secho_styled_basic",
+              "test_feature.py::test_secho_styled_overrides",
+              "test_feature.py::test_secho_styled_color_false",
+              "test_feature.py::test_secho_styled_missing_theme_with_overrides",
+              "test_feature.py::test_secho_styled_err_stream",
+              "test_feature.py::test_theme_style_empty_styles"
+            ],
+            "p2p_failed": [],
+            "failure_excerpt": "[F2P FAIL] COLLECT::test_feature.py\nImportError while importing test module '/tests/test_feature.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_feature.py:3: in <module>\n    from click.termui import theme_style, secho_styled\nE   ImportError: cannot import name 'theme_style' from 'click.termui' (/app/src/click/termui.py)",
+            "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:19 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 19s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17\n-25/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_03/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17\n-25`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 24.27
+          },
+          "oracle_result": {
+            "agent": "oracle",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_03",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle",
+            "reward": 1.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10-17-49/task_03__afcrKj5",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10-17-49/task_03__afcrKj5/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10-17-49/task_03__afcrKj5/verifier/details.json",
+            "f2p_passed": [
+              "test_feature.py::test_theme_style_basic",
+              "test_feature.py::test_theme_style_missing_key",
+              "test_feature.py::test_theme_style_non_string_input",
+              "test_feature.py::test_secho_styled_basic",
+              "test_feature.py::test_secho_styled_overrides",
+              "test_feature.py::test_secho_styled_color_false",
+              "test_feature.py::test_secho_styled_missing_theme_with_overrides",
+              "test_feature.py::test_secho_styled_err_stream",
+              "test_feature.py::test_theme_style_empty_styles"
+            ],
+            "f2p_failed": [],
+            "p2p_failed": [],
+            "failure_excerpt": "",
+            "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:20 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 20s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10\n-17-49/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10\n-17-49`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 25.01
+          },
+          "failure_class": "NONE",
+          "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+          "duration_sec": 49.29
+        }
+      ],
+      "mutants": [
+        {
+          "task_id": "task_03",
+          "mutant_id": "task_03_m1",
+          "operator": "invert_conditional",
+          "description": "Invert conditional `if not theme_config` at line 1036",
+          "target_file": "src/click/termui.py",
+          "target_line": 1036,
+          "oracle_reward": 0.666667,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m1",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_03_m1_rrnvjszz/task_03",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m1/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 25.92
+        },
+        {
+          "task_id": "task_03",
+          "mutant_id": "task_03_m2",
+          "operator": "flip_comparison",
+          "description": "Flip comparison operator `Is` at line 1053",
+          "target_file": "src/click/termui.py",
+          "target_line": 1053,
+          "oracle_reward": 1.0,
+          "status": "SURVIVED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m2",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_03_m2_o2mi2axg/task_03",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m2/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 25.03
+        },
+        {
+          "task_id": "task_03",
+          "mutant_id": "task_03_m3",
+          "operator": "corrupt_return",
+          "description": "Corrupt return value to `None` at line 1037",
+          "target_file": "src/click/termui.py",
+          "target_line": 1037,
+          "oracle_reward": 0.777778,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m3",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_03_m3_5obw1_14/task_03",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m3/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 25.51
+        }
+      ],
+      "modified_files": [
+        "src/click/termui.py"
+      ],
+      "modified_symbols": [
+        "src/click/termui.py::secho_styled",
+        "src/click/termui.py::theme_style"
+      ]
+    },
+    {
+      "task_id": "task_04",
+      "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_04",
+      "subsystem_slug": "parameter_decorators",
+      "subsystem_name": "Parameter & Command Decorators",
+      "title": "Introduce @pass_env_var to inject environment variables into command callbacks",
+      "accepted": true,
+      "retries_used": 0,
+      "manual_fixes": 0,
+      "final_nop_reward": 0.0,
+      "final_oracle_reward": 1.0,
+      "f2p_count": 8,
+      "p2p_count": 2434,
+      "audit": {
+        "leakage": {
+          "passed": true,
+          "violations": []
+        },
+        "items": [
+          {
+            "test_name": "test_pass_env_var_injection",
+            "justified": true,
+            "spec_quote": "The retrieved value is passed as a keyword argument to the decorated function. The argument name in the function signature must match the var_name provided to the decorator.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_pass_env_var_missing_raises_usage_error",
+            "justified": true,
+            "spec_quote": "If the environment variable is missing and default is None, the decorator raises click.UsageError.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_pass_env_var_with_default",
+            "justified": true,
+            "spec_quote": "If the environment variable is missing and a default is provided, the default value is injected.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_pass_env_var_empty_string_is_valid",
+            "justified": true,
+            "spec_quote": "An environment variable set to an empty string (\"\") is treated as a valid value and is injected as such; it is not considered \"missing.\"",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_pass_env_var_show_default_in_help",
+            "justified": true,
+            "spec_quote": "If True, the default value is included in the command's help text.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_pass_env_var_precedence_over_args",
+            "justified": true,
+            "spec_quote": "If the decorated function already defines a parameter with the same name as var_name, the value injected by @pass_env_var will take precedence.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_pass_env_var_multiple_decorators",
+            "justified": true,
+            "spec_quote": "The @pass_env_var decorator provides a mechanism to inject environment variables directly into a Click command callback.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_pass_env_var_with_context",
+            "justified": true,
+            "spec_quote": "Existing decorators (@pass_context, @pass_obj, etc.) remain fully functional and unchanged.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          }
+        ],
+        "total_tests": 8,
+        "justified_tests": 8,
+        "passed": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "nop_result": {
+            "agent": "nop",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_04",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop",
+            "reward": 0.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29-15/task_04__cWAAsZv",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29-15/task_04__cWAAsZv/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29-15/task_04__cWAAsZv/verifier/details.json",
+            "f2p_passed": [],
+            "f2p_failed": [
+              "test_feature.py::test_pass_env_var_injection",
+              "test_feature.py::test_pass_env_var_missing_raises_usage_error",
+              "test_feature.py::test_pass_env_var_with_default",
+              "test_feature.py::test_pass_env_var_empty_string_is_valid",
+              "test_feature.py::test_pass_env_var_show_default_in_help",
+              "test_feature.py::test_pass_env_var_precedence_over_args",
+              "test_feature.py::test_pass_env_var_multiple_decorators",
+              "test_feature.py::test_pass_env_var_with_context"
+            ],
+            "p2p_failed": [],
+            "failure_excerpt": "[F2P FAIL] COLLECT::test_feature.py\nImportError while importing test module '/tests/test_feature.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_feature.py:4: in <module>\n    from click.decorators import pass_env_var\nE   ImportError: cannot import name 'pass_env_var' from 'click.decorators' (/app/src/click/decorators.py)",
+            "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:19 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 19s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29\n-15/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_04/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29\n-15`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 25.38
+          },
+          "oracle_result": {
+            "agent": "oracle",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_04",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle",
+            "reward": 1.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10-29-41/task_04__P6JdTt8",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10-29-41/task_04__P6JdTt8/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10-29-41/task_04__P6JdTt8/verifier/details.json",
+            "f2p_passed": [
+              "test_feature.py::test_pass_env_var_injection",
+              "test_feature.py::test_pass_env_var_missing_raises_usage_error",
+              "test_feature.py::test_pass_env_var_with_default",
+              "test_feature.py::test_pass_env_var_empty_string_is_valid",
+              "test_feature.py::test_pass_env_var_show_default_in_help",
+              "test_feature.py::test_pass_env_var_precedence_over_args",
+              "test_feature.py::test_pass_env_var_multiple_decorators",
+              "test_feature.py::test_pass_env_var_with_context"
+            ],
+            "f2p_failed": [],
+            "p2p_failed": [],
+            "failure_excerpt": "",
+            "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:20 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 20s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10\n-29-41/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10\n-29-41`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 25.87
+          },
+          "failure_class": "NONE",
+          "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+          "duration_sec": 51.27
+        }
+      ],
+      "mutants": [
+        {
+          "task_id": "task_04",
+          "mutant_id": "task_04_m1",
+          "operator": "remove_validation_guard",
+          "description": "Disable validation guard raising exception at line 647",
+          "target_file": "src/click/decorators.py",
+          "target_line": 647,
+          "oracle_reward": 0.875,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m1",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_04_m1_x11v4iyj/task_04",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m1/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 30.3
+        },
+        {
+          "task_id": "task_04",
+          "mutant_id": "task_04_m2",
+          "operator": "invert_conditional",
+          "description": "Invert conditional `if value is None` at line 646",
+          "target_file": "src/click/decorators.py",
+          "target_line": 646,
+          "oracle_reward": 0.125,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m2",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_04_m2_4bazyl8f/task_04",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m2/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 26.52
+        },
+        {
+          "task_id": "task_04",
+          "mutant_id": "task_04_m3",
+          "operator": "corrupt_return",
+          "description": "Corrupt return value to `None` at line 652",
+          "target_file": "src/click/decorators.py",
+          "target_line": 652,
+          "oracle_reward": 0.25,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m3",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_04_m3_nhawolqm/task_04",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m3/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 26.39
+        }
+      ],
+      "modified_files": [
+        "src/click/decorators.py"
+      ],
+      "modified_symbols": [
+        "src/click/decorators.py::pass_env_var"
+      ]
+    },
+    {
+      "task_id": "task_05",
+      "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_05",
+      "subsystem_slug": "testing_harness",
+      "subsystem_name": "CLI Testing Harness (CliRunner)",
+      "title": "Add Result.assert_output_contains helper",
+      "accepted": true,
+      "retries_used": 0,
+      "manual_fixes": 0,
+      "final_nop_reward": 0.0,
+      "final_oracle_reward": 1.0,
+      "f2p_count": 11,
+      "p2p_count": 2434,
+      "audit": {
+        "leakage": {
+          "passed": true,
+          "violations": []
+        },
+        "items": [
+          {
+            "test_name": "test_assert_output_contains_success",
+            "justified": true,
+            "spec_quote": "def assert_output_contains(self, substring: str, case_sensitive: bool = True) -> None:",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_case_insensitive",
+            "justified": true,
+            "spec_quote": "case_sensitive (bool, default True): If True, performs a case-sensitive search. If False, performs a case-insensitive search.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_stderr",
+            "justified": true,
+            "spec_quote": "The search is performed against the combined output of the command (equivalent to self.output()), which includes both stdout and stderr.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_failure_raises_assertion_error",
+            "justified": true,
+            "spec_quote": "Raises: AssertionError if the substring is not found in the combined output.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_unicode",
+            "justified": true,
+            "spec_quote": "The method must correctly handle Unicode characters in both the substring and the Result output.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_empty_string_always_true",
+            "justified": true,
+            "spec_quote": "If the command produced no output, the method raises AssertionError unless the substring is an empty string (which is always considered \"contained\").",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_empty_output_failure",
+            "justified": true,
+            "spec_quote": "If the command produced no output, the method raises AssertionError unless the substring is an empty string",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_case_sensitive_failure",
+            "justified": true,
+            "spec_quote": "If True, performs a case-sensitive search.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_error_message_content",
+            "justified": true,
+            "spec_quote": "the raised AssertionError must contain a descriptive message stating that the substring was not found, the expected substring, and the full content of the actual output.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_default_case_sensitive_behavior",
+            "justified": true,
+            "spec_quote": "case_sensitive (bool, default True): If True, performs a case-sensitive search.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          },
+          {
+            "test_name": "test_assert_output_contains_explicit_case_sensitive_true",
+            "justified": true,
+            "spec_quote": "case_sensitive (bool, default True): If True, performs a case-sensitive search.",
+            "quote_verified_in_spec": true,
+            "issue": ""
+          }
+        ],
+        "total_tests": 11,
+        "justified_tests": 11,
+        "passed": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "nop_result": {
+            "agent": "nop",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_05",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_05/nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_05/nop",
+            "reward": 0.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_05/nop/2026-12-03__10-32-42/task_05__aDLkXNM",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_05/nop/2026-12-03__10-32-42/task_05__aDLkXNM/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_05/nop/2026-12-03__10-32-42/task_05__aDLkXNM/verifier/details.json",
+            "f2p_passed": [],
+            "f2p_failed": [
+              "test_feature.py::test_assert_output_contains_success",
+              "test_feature.py::test_assert_output_contains_case_insensitive",
+              "test_feature.py::test_assert_output_contains_stderr",
+              "test_feature.py::test_assert_output_contains_failure_raises_assertion_error",
+              "test_feature.py::test_assert_output_contains_unicode",
+              "test_feature.py::test_assert_output_contains_empty_string_always_true",
+              "test_feature.py::test_assert_output_contains_empty_output_failure",
+              "test_feature.py::test_assert_output_contains_case_sensitive_failure",
+              "test_feature.py::test_assert_output_contains_error_message_content"
+            ],
+            "p2p_failed": [],
+            "failure_excerpt": "[F2P FAIL] test_feature.py::test_assert_output_contains_success\ntest_feature.py:16: in test_assert_output_contains_success\n    result.assert_output_contains(\"Hello World\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'\n\n[F2P FAIL] test_feature.py::test_assert_output_contains_case_insensitive\ntest_feature.py:21: in test_assert_output_contains_case_insensitive\n    result.assert_output_contains(\"hello world\", case_sensitive=False)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'\n\n[F2P FAIL] test_feature.py::test_assert_output_contains_stderr\ntest_feature.py:26: in test_assert_output_contains_stderr\n    result.assert_output_contains(\"Error occurred\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'\n\n[F2P FAIL] test_feature.py::test_assert_output_contains_failure_raises_assertion_error\ntest_feature.py:32: in test_assert_output_contains_failure_raises_assertion_error\n    result.assert_output_contains(\"Missing\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'\n\n[F2P FAIL] test_feature.py::test_assert_output_contains_unicode\ntest_feature.py:41: in test_assert_output_contains_unicode\n    result.assert_output_contains(\"Héllö\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'\n\n[F2P FAIL] test_feature.py::test_assert_output_contains_empty_string_always_true\ntest_feature.py:47: in test_assert_output_contains_empty_string_always_true\n    result.assert_output_contains(\"\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'\n\n[F2P FAIL] test_feature.py::test_assert_output_contains_empty_output_failure\ntest_feature.py:57: in test_assert_output_contains_empty_output_failure\n    result.assert_output_contains(\"something\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'\n\n[F2P FAIL] test_feature.py::test_assert_output_contains_case_sensitive_failure\ntest_feature.py:64: in test_assert_output_contains_case_sensitive_failure\n    result.assert_output_contains(\"hello\", case_sensitive=True)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'\n\n[F2P FAIL] test_feature.py::test_assert_output_contains_error_message_content\ntest_feature.py:70: in test_assert_output_contains_error_message_content\n    result.assert_output_contains(\"Missing\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Result' object has no attribute 'assert_output_contains'",
+            "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:19 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 19s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_05/nop/2026-12-03__10-32\n-42/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_05/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_05/nop/2026-12-03__10-32\n-42`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 25.32
+          },
+          "oracle_result": {
+            "agent": "oracle",
+            "command": [
+              "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+              "run",
+              "-p",
+              "/home/amarjit-singh/coding_factory/tasks/task_05",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "/home/amarjit-singh/coding_factory/validation_logs/task_05/oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 0,
+            "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_05/oracle",
+            "reward": 1.0,
+            "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_05/oracle/2026-12-03__10-33-07/task_05__peDR4ff",
+            "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_05/oracle/2026-12-03__10-33-07/task_05__peDR4ff/verifier/reward.txt",
+            "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_05/oracle/2026-12-03__10-33-07/task_05__peDR4ff/verifier/details.json",
+            "f2p_passed": [
+              "test_feature.py::test_assert_output_contains_success",
+              "test_feature.py::test_assert_output_contains_case_insensitive",
+              "test_feature.py::test_assert_output_contains_stderr",
+              "test_feature.py::test_assert_output_contains_failure_raises_assertion_error",
+              "test_feature.py::test_assert_output_contains_unicode",
+              "test_feature.py::test_assert_output_contains_empty_string_always_true",
+              "test_feature.py::test_assert_output_contains_empty_output_failure",
+              "test_feature.py::test_assert_output_contains_case_sensitive_failure",
+              "test_feature.py::test_assert_output_contains_error_message_content"
+            ],
+            "f2p_failed": [],
+            "p2p_failed": [],
+            "failure_excerpt": "",
+            "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:20 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 20s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_05/oracle/2026-12-03__10\n-33-07/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_05/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_05/oracle/2026-12-03__10\n-33-07`\n\n",
+            "stderr_tail": "",
+            "duration_sec": 26.92
+          },
+          "failure_class": "NONE",
+          "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+          "duration_sec": 52.25
+        }
+      ],
+      "mutants": [
+        {
+          "task_id": "task_05",
+          "mutant_id": "task_05_m1",
+          "operator": "remove_validation_guard",
+          "description": "Disable validation guard raising exception at line 327",
+          "target_file": "src/click/testing.py",
+          "target_line": 327,
+          "oracle_reward": 0.454545,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_05/mutants/task_05_m1",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_05_m1_zexc2zj0/task_05",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_05/mutants/task_05_m1/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 24.5
+        },
+        {
+          "task_id": "task_05",
+          "mutant_id": "task_05_m2",
+          "operator": "flip_bool_literal",
+          "description": "Flip boolean literal `True` -> `False` at line 316",
+          "target_file": "src/click/testing.py",
+          "target_line": 316,
+          "oracle_reward": 0.909091,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_05/mutants/task_05_m2",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_05_m2_dm8qv5xv/task_05",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_05/mutants/task_05_m2/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 24.46
+        },
+        {
+          "task_id": "task_05",
+          "mutant_id": "task_05_m3",
+          "operator": "invert_conditional",
+          "description": "Invert conditional `if search_substring not in search_output` at line 327",
+          "target_file": "src/click/testing.py",
+          "target_line": 327,
+          "oracle_reward": 0.0,
+          "status": "KILLED",
+          "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_05/mutants/task_05_m3",
+          "command": [
+            "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+            "run",
+            "-p",
+            "/tmp/factory_mut_task_05_m3_nhmjvw43/task_05",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/amarjit-singh/coding_factory/validation_logs/task_05/mutants/task_05_m3/harbor_oracle",
+            "--delete",
+            "-y"
+          ],
+          "duration_sec": 24.13
+        }
+      ],
+      "modified_files": [
+        "src/click/testing.py"
+      ],
+      "modified_symbols": [
+        "src/click/testing.py::Result.assert_output_contains"
+      ]
+    }
+  ],
+  "file_overlaps": [],
+  "symbol_overlaps": [],
+  "mutants_total": 14,
+  "mutants_killed": 13,
+  "mutation_kill_rate": 92.86,
+  "all_acceptance_criteria_passed": true
+}

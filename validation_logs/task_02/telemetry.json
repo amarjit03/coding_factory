@@ -1,0 +1,236 @@
+{
+  "task_id": "task_02",
+  "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_02",
+  "subsystem_slug": "help_formatting",
+  "subsystem_name": "Help & Output Formatting",
+  "title": "Add Dynamic Definition List Highlighting Support",
+  "accepted": true,
+  "retries_used": 0,
+  "manual_fixes": 0,
+  "final_nop_reward": 0.0,
+  "final_oracle_reward": 1.0,
+  "f2p_count": 9,
+  "p2p_count": 2434,
+  "audit": {
+    "leakage": {
+      "passed": true,
+      "violations": []
+    },
+    "items": [
+      {
+        "test_name": "test_write_dl_highlight_terms_applied",
+        "justified": true,
+        "spec_quote": "The highlight_terms parameter allows for the dynamic transformation of definition terms",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_write_dl_default_behavior",
+        "justified": true,
+        "spec_quote": "If highlight_terms is None (default), no transformation is applied.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_write_dl_affects_measurement",
+        "justified": true,
+        "spec_quote": "The highlight_terms function is applied to each term before column width calculations are performed. The resulting string is used for both layout measurement",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_write_dl_empty_string_return",
+        "justified": true,
+        "spec_quote": "If highlight_terms returns an empty string or the original string, the formatter proceeds using that value.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_write_dl_identity_return",
+        "justified": true,
+        "spec_quote": "If highlight_terms returns an empty string or the original string, the formatter proceeds using that value.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_write_dl_exception_propagation",
+        "justified": true,
+        "spec_quote": "If highlight_terms raises an exception, the exception is not caught by write_dl and will propagate to the caller.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_write_dl_multiple_rows",
+        "justified": true,
+        "spec_quote": "The highlight_terms function is applied to each term before column width calculations are performed.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_write_dl_ansi_styling",
+        "justified": true,
+        "spec_quote": "Highlight terms by wrapping them in ANSI bold codes",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_write_dl_bullet_prefix",
+        "justified": true,
+        "spec_quote": "Prefix terms with a bullet point",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      }
+    ],
+    "total_tests": 9,
+    "justified_tests": 9,
+    "passed": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "nop_result": {
+        "agent": "nop",
+        "command": [
+          "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+          "run",
+          "-p",
+          "/home/amarjit-singh/coding_factory/tasks/task_02",
+          "-a",
+          "nop",
+          "-k",
+          "1",
+          "-o",
+          "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop",
+          "--no-delete",
+          "-y"
+        ],
+        "exit_code": 0,
+        "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop",
+        "reward": 0.0,
+        "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03-08/task_02__4ic8jC8",
+        "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03-08/task_02__4ic8jC8/verifier/reward.txt",
+        "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03-08/task_02__4ic8jC8/verifier/details.json",
+        "f2p_passed": [],
+        "f2p_failed": [
+          "test_feature.py::test_write_dl_highlight_terms_applied",
+          "test_feature.py::test_write_dl_default_behavior",
+          "test_feature.py::test_write_dl_affects_measurement",
+          "test_feature.py::test_write_dl_empty_string_return",
+          "test_feature.py::test_write_dl_identity_return",
+          "test_feature.py::test_write_dl_exception_propagation",
+          "test_feature.py::test_write_dl_multiple_rows",
+          "test_feature.py::test_write_dl_ansi_styling",
+          "test_feature.py::test_write_dl_bullet_prefix"
+        ],
+        "p2p_failed": [],
+        "failure_excerpt": "[F2P FAIL] test_feature.py::test_write_dl_highlight_terms_applied\ntest_feature.py:8: in test_write_dl_highlight_terms_applied\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"*{x}*\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_default_behavior\ntest_feature.py:16: in test_write_dl_default_behavior\n    formatter.write_dl(rows, highlight_terms=None)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_affects_measurement\ntest_feature.py:27: in test_write_dl_affects_measurement\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"XX {x}\", col_max=10)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_empty_string_return\ntest_feature.py:36: in test_write_dl_empty_string_return\n    formatter.write_dl(rows, highlight_terms=lambda x: \"\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_identity_return\ntest_feature.py:45: in test_write_dl_identity_return\n    formatter.write_dl(rows, highlight_terms=lambda x: x)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_exception_propagation\ntest_feature.py:54: in test_write_dl_exception_propagation\n    formatter.write_dl(rows, highlight_terms=lambda x: (_ for _ in ()).throw(ValueError(\"boom\")))\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_multiple_rows\ntest_feature.py:60: in test_write_dl_multiple_rows\n    formatter.write_dl(rows, highlight_terms=lambda x: x.upper())\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_ansi_styling\ntest_feature.py:69: in test_write_dl_ansi_styling\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"\\033[1m{x}\\033[0m\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'\n\n[F2P FAIL] test_feature.py::test_write_dl_bullet_prefix\ntest_feature.py:77: in test_write_dl_bullet_prefix\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"• {x}\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+        "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:26 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 26s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03\n-08/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_02/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_02/nop/2026-12-03__03-03\n-08`\n\n",
+        "stderr_tail": "",
+        "duration_sec": 33.63
+      },
+      "oracle_result": {
+        "agent": "oracle",
+        "command": [
+          "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+          "run",
+          "-p",
+          "/home/amarjit-singh/coding_factory/tasks/task_02",
+          "-a",
+          "oracle",
+          "-k",
+          "1",
+          "-o",
+          "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle",
+          "--no-delete",
+          "-y"
+        ],
+        "exit_code": 0,
+        "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle",
+        "reward": 1.0,
+        "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03-03-41/task_02__kpPrUHf",
+        "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03-03-41/task_02__kpPrUHf/verifier/reward.txt",
+        "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03-03-41/task_02__kpPrUHf/verifier/details.json",
+        "f2p_passed": [
+          "test_feature.py::test_write_dl_highlight_terms_applied",
+          "test_feature.py::test_write_dl_default_behavior",
+          "test_feature.py::test_write_dl_affects_measurement",
+          "test_feature.py::test_write_dl_empty_string_return",
+          "test_feature.py::test_write_dl_identity_return",
+          "test_feature.py::test_write_dl_exception_propagation",
+          "test_feature.py::test_write_dl_multiple_rows",
+          "test_feature.py::test_write_dl_ansi_styling",
+          "test_feature.py::test_write_dl_bullet_prefix"
+        ],
+        "f2p_failed": [],
+        "p2p_failed": [],
+        "failure_excerpt": "",
+        "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:26 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 26s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03\n-03-41/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_02/oracle/2026-12-03__03\n-03-41`\n\n",
+        "stderr_tail": "",
+        "duration_sec": 34.0
+      },
+      "failure_class": "NONE",
+      "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+      "duration_sec": 67.66
+    }
+  ],
+  "mutants": [
+    {
+      "task_id": "task_02",
+      "mutant_id": "task_02_m1",
+      "operator": "invert_conditional",
+      "description": "Invert conditional `if highlight_terms is not None` at line 248",
+      "target_file": "src/click/formatting.py",
+      "target_line": 248,
+      "oracle_reward": 0.0,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m1",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_02_m1_wt1g8nf5/task_02",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m1/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 39.17
+    },
+    {
+      "task_id": "task_02",
+      "mutant_id": "task_02_m2",
+      "operator": "flip_comparison",
+      "description": "Flip comparison operator `IsNot` at line 248",
+      "target_file": "src/click/formatting.py",
+      "target_line": 248,
+      "oracle_reward": 0.0,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m2",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_02_m2_0bxk5v3v/task_02",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_02/mutants/task_02_m2/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 39.88
+    }
+  ],
+  "modified_files": [
+    "src/click/formatting.py"
+  ],
+  "modified_symbols": [
+    "src/click/formatting.py::HelpFormatter.write_dl"
+  ]
+}

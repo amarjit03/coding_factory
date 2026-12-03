@@ -1,0 +1,30 @@
+{
+  "reward": 0.9090909090909091,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 11,
+  "f2p_passed_count": 10,
+  "f2p_passed": [
+    "test_feature.py::test_assert_output_contains_success",
+    "test_feature.py::test_assert_output_contains_case_insensitive",
+    "test_feature.py::test_assert_output_contains_stderr",
+    "test_feature.py::test_assert_output_contains_failure_raises_assertion_error",
+    "test_feature.py::test_assert_output_contains_unicode",
+    "test_feature.py::test_assert_output_contains_empty_string_always_true",
+    "test_feature.py::test_assert_output_contains_empty_output_failure",
+    "test_feature.py::test_assert_output_contains_case_sensitive_failure",
+    "test_feature.py::test_assert_output_contains_error_message_content",
+    "test_feature.py::test_assert_output_contains_explicit_case_sensitive_true"
+  ],
+  "f2p_failed": [
+    "test_feature.py::test_assert_output_contains_default_case_sensitive_behavior"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_assert_output_contains_default_case_sensitive_behavior": "test_feature.py:82: in test_assert_output_contains_default_case_sensitive_behavior\n    with pytest.raises(AssertionError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE AssertionError"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

@@ -1,0 +1,24 @@
+{
+  "reward": 1.0,
+  "f2p_rc": 0,
+  "p2p_rc": 0,
+  "f2p_total": 8,
+  "f2p_passed_count": 8,
+  "f2p_passed": [
+    "test_feature.py::test_regex_match_basic_success",
+    "test_feature.py::test_regex_match_basic_failure",
+    "test_feature.py::test_regex_match_custom_message",
+    "test_feature.py::test_regex_match_case_insensitive",
+    "test_feature.py::test_regex_match_precompiled_pattern",
+    "test_feature.py::test_regex_match_fullmatch_enforcement",
+    "test_feature.py::test_regex_match_empty_input",
+    "test_feature.py::test_regex_match_cli_integration"
+  ],
+  "f2p_failed": [],
+  "f2p_tracebacks": {},
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

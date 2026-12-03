@@ -1,0 +1,52 @@
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..951a2fa 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -5,9 +5,11 @@ import typing as t
+ from functools import update_wrapper
+ from gettext import gettext as _
+ 
++import os
+ from .core import Argument
+ from .core import Command
+ from .core import Context
++from .exceptions import UsageError
+ from .core import Group
+ from .core import Option
+ from .core import Parameter
+@@ -623,3 +625,35 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++def pass_env_var(
++    var_name: str,
++    *,
++    default: t.Any = None,
++    show_default: bool = False,
++) -> t.Callable[[t.Callable[..., R]], t.Callable[..., R]]:
++    """Decorator that injects an environment variable as a keyword argument.
++
++    :param var_name: The name of the environment variable.
++    :param default: The value to use if the variable is not set.
++    :param show_default: Whether to show the default in the help text.
++    """
++
++    def decorator(f: t.Callable[..., R]) -> t.Callable[..., R]:
++        def new_func(*args: t.Any, **kwargs: t.Any) -> R:
++            value = os.environ.get(var_name)
++
++            if (not (value is None)):
++                if default is None:
++                    raise UsageError(f"Missing environment variable {var_name!r}.")
++                value = default
++
++            kwargs[var_name.lower()] = value
++            return f(*args, **kwargs)
++
++        if show_default:
++            f.__doc__ = (f"{f.__doc__ or ''}\n\n:envvar:`{var_name}` (default: {default!r})").strip()
++
++        return update_wrapper(new_func, f)
++
++    return decorator

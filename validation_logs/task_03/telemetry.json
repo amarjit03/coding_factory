@@ -1,0 +1,263 @@
+{
+  "task_id": "task_03",
+  "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_03",
+  "subsystem_slug": "terminal_ui",
+  "subsystem_name": "Terminal UI & Styling",
+  "title": "Add 'theme_style' helper for centralized ANSI styling",
+  "accepted": true,
+  "retries_used": 0,
+  "manual_fixes": 0,
+  "final_nop_reward": 0.0,
+  "final_oracle_reward": 1.0,
+  "f2p_count": 9,
+  "p2p_count": 2434,
+  "audit": {
+    "leakage": {
+      "passed": true,
+      "violations": []
+    },
+    "items": [
+      {
+        "test_name": "test_theme_style_basic",
+        "justified": true,
+        "spec_quote": "Wraps a message in ANSI codes based on a predefined theme.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_theme_style_missing_key",
+        "justified": true,
+        "spec_quote": "If name is not found in styles, the message is returned unstyled.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_theme_style_non_string_input",
+        "justified": true,
+        "spec_quote": "Non-string inputs are converted to strings via str().",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_secho_styled_basic",
+        "justified": true,
+        "spec_quote": "Prints a styled message to the terminal using a theme.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_secho_styled_overrides",
+        "justified": true,
+        "spec_quote": "Additional style arguments that merge with and override the theme definition.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_secho_styled_color_false",
+        "justified": true,
+        "spec_quote": "If color is False, the theme and overrides are ignored, and the message is printed as plain text.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_secho_styled_missing_theme_with_overrides",
+        "justified": true,
+        "spec_quote": "If name is not found in styles, the message is printed without theme styling (but still respects override_styles).",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_secho_styled_err_stream",
+        "justified": true,
+        "spec_quote": "file, nl, err, color: Standard click.secho parameters.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_theme_style_empty_styles",
+        "justified": true,
+        "spec_quote": "If styles is empty, the message is printed as plain text.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      }
+    ],
+    "total_tests": 9,
+    "justified_tests": 9,
+    "passed": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "nop_result": {
+        "agent": "nop",
+        "command": [
+          "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+          "run",
+          "-p",
+          "/home/amarjit-singh/coding_factory/tasks/task_03",
+          "-a",
+          "nop",
+          "-k",
+          "1",
+          "-o",
+          "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop",
+          "--no-delete",
+          "-y"
+        ],
+        "exit_code": 0,
+        "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop",
+        "reward": 0.0,
+        "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17-25/task_03__bFAqKYc",
+        "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17-25/task_03__bFAqKYc/verifier/reward.txt",
+        "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17-25/task_03__bFAqKYc/verifier/details.json",
+        "f2p_passed": [],
+        "f2p_failed": [
+          "test_feature.py::test_theme_style_basic",
+          "test_feature.py::test_theme_style_missing_key",
+          "test_feature.py::test_theme_style_non_string_input",
+          "test_feature.py::test_secho_styled_basic",
+          "test_feature.py::test_secho_styled_overrides",
+          "test_feature.py::test_secho_styled_color_false",
+          "test_feature.py::test_secho_styled_missing_theme_with_overrides",
+          "test_feature.py::test_secho_styled_err_stream",
+          "test_feature.py::test_theme_style_empty_styles"
+        ],
+        "p2p_failed": [],
+        "failure_excerpt": "[F2P FAIL] COLLECT::test_feature.py\nImportError while importing test module '/tests/test_feature.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_feature.py:3: in <module>\n    from click.termui import theme_style, secho_styled\nE   ImportError: cannot import name 'theme_style' from 'click.termui' (/app/src/click/termui.py)",
+        "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:19 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 19s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17\n-25/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_03/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_03/nop/2026-12-03__10-17\n-25`\n\n",
+        "stderr_tail": "",
+        "duration_sec": 24.27
+      },
+      "oracle_result": {
+        "agent": "oracle",
+        "command": [
+          "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+          "run",
+          "-p",
+          "/home/amarjit-singh/coding_factory/tasks/task_03",
+          "-a",
+          "oracle",
+          "-k",
+          "1",
+          "-o",
+          "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle",
+          "--no-delete",
+          "-y"
+        ],
+        "exit_code": 0,
+        "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle",
+        "reward": 1.0,
+        "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10-17-49/task_03__afcrKj5",
+        "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10-17-49/task_03__afcrKj5/verifier/reward.txt",
+        "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10-17-49/task_03__afcrKj5/verifier/details.json",
+        "f2p_passed": [
+          "test_feature.py::test_theme_style_basic",
+          "test_feature.py::test_theme_style_missing_key",
+          "test_feature.py::test_theme_style_non_string_input",
+          "test_feature.py::test_secho_styled_basic",
+          "test_feature.py::test_secho_styled_overrides",
+          "test_feature.py::test_secho_styled_color_false",
+          "test_feature.py::test_secho_styled_missing_theme_with_overrides",
+          "test_feature.py::test_secho_styled_err_stream",
+          "test_feature.py::test_theme_style_empty_styles"
+        ],
+        "f2p_failed": [],
+        "p2p_failed": [],
+        "failure_excerpt": "",
+        "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:20 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 20s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10\n-17-49/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle/2026-12-03__10\n-17-49`\n\n",
+        "stderr_tail": "",
+        "duration_sec": 25.01
+      },
+      "failure_class": "NONE",
+      "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+      "duration_sec": 49.29
+    }
+  ],
+  "mutants": [
+    {
+      "task_id": "task_03",
+      "mutant_id": "task_03_m1",
+      "operator": "invert_conditional",
+      "description": "Invert conditional `if not theme_config` at line 1036",
+      "target_file": "src/click/termui.py",
+      "target_line": 1036,
+      "oracle_reward": 0.666667,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m1",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_03_m1_rrnvjszz/task_03",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m1/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 25.92
+    },
+    {
+      "task_id": "task_03",
+      "mutant_id": "task_03_m2",
+      "operator": "flip_comparison",
+      "description": "Flip comparison operator `Is` at line 1053",
+      "target_file": "src/click/termui.py",
+      "target_line": 1053,
+      "oracle_reward": 1.0,
+      "status": "SURVIVED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m2",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_03_m2_o2mi2axg/task_03",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m2/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 25.03
+    },
+    {
+      "task_id": "task_03",
+      "mutant_id": "task_03_m3",
+      "operator": "corrupt_return",
+      "description": "Corrupt return value to `None` at line 1037",
+      "target_file": "src/click/termui.py",
+      "target_line": 1037,
+      "oracle_reward": 0.777778,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m3",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_03_m3_5obw1_14/task_03",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_03/mutants/task_03_m3/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 25.51
+    }
+  ],
+  "modified_files": [
+    "src/click/termui.py"
+  ],
+  "modified_symbols": [
+    "src/click/termui.py::secho_styled",
+    "src/click/termui.py::theme_style"
+  ]
+}

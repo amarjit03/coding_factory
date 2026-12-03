@@ -1,0 +1,11 @@
+[
+  "test_feature.py::test_write_dl_highlight_terms_applied",
+  "test_feature.py::test_write_dl_default_behavior",
+  "test_feature.py::test_write_dl_affects_measurement",
+  "test_feature.py::test_write_dl_empty_string_return",
+  "test_feature.py::test_write_dl_identity_return",
+  "test_feature.py::test_write_dl_exception_propagation",
+  "test_feature.py::test_write_dl_multiple_rows",
+  "test_feature.py::test_write_dl_ansi_styling",
+  "test_feature.py::test_write_dl_bullet_prefix"
+]

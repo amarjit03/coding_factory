@@ -1,0 +1,32 @@
+{
+  "reward": 0.25,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 8,
+  "f2p_passed_count": 2,
+  "f2p_passed": [
+    "test_feature.py::test_pass_env_var_missing_raises_usage_error",
+    "test_feature.py::test_pass_env_var_show_default_in_help"
+  ],
+  "f2p_failed": [
+    "test_feature.py::test_pass_env_var_injection",
+    "test_feature.py::test_pass_env_var_with_default",
+    "test_feature.py::test_pass_env_var_empty_string_is_valid",
+    "test_feature.py::test_pass_env_var_precedence_over_args",
+    "test_feature.py::test_pass_env_var_multiple_decorators",
+    "test_feature.py::test_pass_env_var_with_context"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_pass_env_var_injection": "test_feature.py:19: in test_pass_env_var_injection\n    assert result.output.strip() == \"hello\"\nE   AssertionError: assert '' == 'hello'\nE     \nE     - hello",
+    "test_feature.py::test_pass_env_var_with_default": "test_feature.py:44: in test_pass_env_var_with_default\n    assert result.output.strip() == \"fallback\"\nE   AssertionError: assert '' == 'fallback'\nE     \nE     - fallback",
+    "test_feature.py::test_pass_env_var_empty_string_is_valid": "test_feature.py:58: in test_pass_env_var_empty_string_is_valid\n    assert result.output.strip() == \"val::\"\nE   AssertionError: assert '' == 'val::'\nE     \nE     - val::",
+    "test_feature.py::test_pass_env_var_precedence_over_args": "test_feature.py:88: in test_pass_env_var_precedence_over_args\n    assert result.output.strip() == \"env-val\"\nE   AssertionError: assert '' == 'env-val'\nE     \nE     - env-val",
+    "test_feature.py::test_pass_env_var_multiple_decorators": "test_feature.py:105: in test_pass_env_var_multiple_decorators\n    assert result.output.strip() == \"12\"\nE   AssertionError: assert '' == '12'\nE     \nE     - 12",
+    "test_feature.py::test_pass_env_var_with_context": "test_feature.py:123: in test_pass_env_var_with_context\n    assert result.output.strip() == \"val\"\nE   AssertionError: assert '' == 'val'\nE     \nE     - val"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

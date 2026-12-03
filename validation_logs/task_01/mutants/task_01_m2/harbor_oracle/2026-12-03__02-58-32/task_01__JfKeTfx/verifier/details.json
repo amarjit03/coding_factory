@@ -1,0 +1,33 @@
+{
+  "reward": 0.0,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 8,
+  "f2p_passed_count": 0,
+  "f2p_passed": [],
+  "f2p_failed": [
+    "test_feature.py::test_regex_match_basic_success",
+    "test_feature.py::test_regex_match_basic_failure",
+    "test_feature.py::test_regex_match_custom_message",
+    "test_feature.py::test_regex_match_case_insensitive",
+    "test_feature.py::test_regex_match_precompiled_pattern",
+    "test_feature.py::test_regex_match_fullmatch_enforcement",
+    "test_feature.py::test_regex_match_empty_input",
+    "test_feature.py::test_regex_match_cli_integration"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_regex_match_basic_success": "test_feature.py:10: in test_regex_match_basic_success\n    assert validator.convert(\"abc\", None, None) == \"abc\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/types.py:360: in convert\n    self.fail(\n/app/src/click/types.py:223: in fail\n    raise BadParameter(message, ctx=ctx, param=param)\nE   click.exceptions.BadParameter: Invalid format",
+    "test_feature.py::test_regex_match_basic_failure": "test_feature.py:15: in test_regex_match_basic_failure\n    with pytest.raises(click.BadParameter):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE BadParameter",
+    "test_feature.py::test_regex_match_custom_message": "test_feature.py:21: in test_regex_match_custom_message\n    with pytest.raises(click.BadParameter) as exc:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE BadParameter",
+    "test_feature.py::test_regex_match_case_insensitive": "test_feature.py:28: in test_regex_match_case_insensitive\n    assert validator.convert(\"ABC\", None, None) == \"ABC\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/types.py:360: in convert\n    self.fail(\n/app/src/click/types.py:223: in fail\n    raise BadParameter(message, ctx=ctx, param=param)\nE   click.exceptions.BadParameter: Invalid format",
+    "test_feature.py::test_regex_match_precompiled_pattern": "test_feature.py:36: in test_regex_match_precompiled_pattern\n    assert validator.convert(\"123\", None, None) == \"123\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/types.py:360: in convert\n    self.fail(\n/app/src/click/types.py:223: in fail\n    raise BadParameter(message, ctx=ctx, param=param)\nE   click.exceptions.BadParameter: Invalid format",
+    "test_feature.py::test_regex_match_fullmatch_enforcement": "test_feature.py:42: in test_regex_match_fullmatch_enforcement\n    with pytest.raises(click.BadParameter):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE BadParameter",
+    "test_feature.py::test_regex_match_empty_input": "test_feature.py:48: in test_regex_match_empty_input\n    with pytest.raises(click.BadParameter):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE BadParameter",
+    "test_feature.py::test_regex_match_cli_integration": "test_feature.py:60: in test_regex_match_cli_integration\n    assert result.exit_code == 0\nE   assert 2 == 0\nE    +  where 2 = <Result SystemExit(2)>.exit_code"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

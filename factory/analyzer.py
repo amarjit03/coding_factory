@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import json
+import subprocess
+import tempfile
 from pathlib import Path
 
 from factory.context_engine import MerkleASTCache, TokenCounter, compute_merkle_root
 from factory.models import ClassDef, FunctionDef, ImportInfo, ModuleIndex, RepoMap
+from factory.packager import render_dockerfile
 from factory.worktree import DisposableWorktree, verify_clean_commit
 
 
@@ -324,3 +328,102 @@ def analyze_repository(
         public_exports=public_exports,
         modules=modules,
     )
+
+
+_HARVEST_SCRIPT = r"""
+import json, sys, pytest
+
+class Recorder:
+    def __init__(self):
+        self.passed = []
+        self.failed = []
+        self.skipped = []
+
+    def pytest_runtest_logreport(self, report):
+        if report.when == "call":
+            if report.passed:
+                self.passed.append(report.nodeid)
+            elif report.failed:
+                self.failed.append(report.nodeid)
+        elif report.when in ("setup", "teardown") and report.failed:
+            self.failed.append(report.nodeid)
+        elif report.when == "setup" and report.skipped:
+            self.skipped.append(report.nodeid)
+
+rec = Recorder()
+rc = int(pytest.main(["/app/tests", "--rootdir=/app", "-q", "--tb=short", "--no-header"], plugins=[rec]))
+print("HARVEST_JSON_BEGIN")
+print(json.dumps({"rc": rc, "passed": sorted(set(rec.passed)), "failed": sorted(set(rec.failed)), "skipped_count": len(set(rec.skipped))}))
+print("HARVEST_JSON_END")
+"""
+
+
+def harvest_pass_to_pass_in_docker(
+    base_commit: str,
+    cache_dir: Path | str = ".factory_cache",
+    image_tag: str = "coding-factory-click-base:8.5.1",
+    repo_path: Path | str | None = None,
+    use_offline_bundle: bool = False,
+    force_refresh: bool = False,
+) -> list[str]:
+    """Build the canonical task Docker image and harvest verified baseline pass_to_pass pytest node IDs."""
+    dockerfile_text = render_dockerfile(
+        base_commit=base_commit,
+        use_offline_bundle=use_offline_bundle,
+    )
+    df_hash = hashlib.sha256(dockerfile_text.encode("utf-8")).hexdigest()[:16]
+    cache_path = Path(cache_dir) / f"pass_to_pass_{base_commit[:12]}_{df_hash}.json"
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if cache_path.is_file() and not force_refresh:
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        if isinstance(cached, list) and cached:
+            return cached
+
+    with tempfile.TemporaryDirectory(prefix="factory_docker_base_") as tmp:
+        ctx_dir = Path(tmp)
+        (ctx_dir / "Dockerfile").write_text(dockerfile_text, encoding="utf-8")
+        if use_offline_bundle and repo_path is not None:
+            subprocess.run(
+                ["git", "-C", str(repo_path), "bundle", "create", str(ctx_dir / "repo.bundle"), base_commit],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+        build = subprocess.run(
+            ["docker", "build", "-t", image_tag, str(ctx_dir)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if build.returncode != 0:
+            raise RuntimeError(
+                f"Failed to build base Docker image {image_tag}:\n{build.stdout[-1500:]}\n{build.stderr[-1500:]}"
+            )
+
+    run = subprocess.run(
+        ["docker", "run", "--rm", "-w", "/app", image_tag, "python3", "-c", _HARVEST_SCRIPT],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if run.returncode != 0 or "HARVEST_JSON_BEGIN" not in run.stdout:
+        raise RuntimeError(
+            f"Baseline pytest harvest inside Docker failed (rc={run.returncode}):\n"
+            f"{run.stdout[-1500:]}\n{run.stderr[-1500:]}"
+        )
+
+    payload_str = run.stdout.split("HARVEST_JSON_BEGIN", 1)[1].split("HARVEST_JSON_END", 1)[0].strip()
+    data = json.loads(payload_str)
+    if data["failed"]:
+        raise RuntimeError(
+            f"Baseline pytest suite at {base_commit} has failing tests inside Docker: {data['failed'][:10]}"
+        )
+    passed: list[str] = data["passed"]
+    if not passed:
+        raise RuntimeError("Baseline pytest harvest returned 0 passing tests!")
+
+    cache_path.write_text(json.dumps(passed, indent=2) + "\n", encoding="utf-8")
+    return passed
+

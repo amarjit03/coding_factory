@@ -1,0 +1,29 @@
+{
+  "reward": 0.7777777777777778,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 9,
+  "f2p_passed_count": 7,
+  "f2p_passed": [
+    "test_feature.py::test_theme_style_basic",
+    "test_feature.py::test_theme_style_non_string_input",
+    "test_feature.py::test_secho_styled_basic",
+    "test_feature.py::test_secho_styled_overrides",
+    "test_feature.py::test_secho_styled_color_false",
+    "test_feature.py::test_secho_styled_missing_theme_with_overrides",
+    "test_feature.py::test_secho_styled_err_stream"
+  ],
+  "f2p_failed": [
+    "test_feature.py::test_theme_style_missing_key",
+    "test_feature.py::test_theme_style_empty_styles"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_theme_style_missing_key": "test_feature.py:24: in test_theme_style_missing_key\n    assert result == \"hello\"\nE   AssertionError: assert None == 'hello'",
+    "test_feature.py::test_theme_style_empty_styles": "test_feature.py:73: in test_theme_style_empty_styles\n    assert result == \"data\"\nE   AssertionError: assert None == 'data'"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

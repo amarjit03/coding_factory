@@ -1,0 +1,35 @@
+{
+  "reward": 0.0,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 9,
+  "f2p_passed_count": 0,
+  "f2p_passed": [],
+  "f2p_failed": [
+    "test_feature.py::test_write_dl_highlight_terms_applied",
+    "test_feature.py::test_write_dl_default_behavior",
+    "test_feature.py::test_write_dl_affects_measurement",
+    "test_feature.py::test_write_dl_empty_string_return",
+    "test_feature.py::test_write_dl_identity_return",
+    "test_feature.py::test_write_dl_exception_propagation",
+    "test_feature.py::test_write_dl_multiple_rows",
+    "test_feature.py::test_write_dl_ansi_styling",
+    "test_feature.py::test_write_dl_bullet_prefix"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_write_dl_highlight_terms_applied": "test_feature.py:8: in test_write_dl_highlight_terms_applied\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"*{x}*\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+    "test_feature.py::test_write_dl_default_behavior": "test_feature.py:16: in test_write_dl_default_behavior\n    formatter.write_dl(rows, highlight_terms=None)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+    "test_feature.py::test_write_dl_affects_measurement": "test_feature.py:27: in test_write_dl_affects_measurement\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"XX {x}\", col_max=10)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+    "test_feature.py::test_write_dl_empty_string_return": "test_feature.py:36: in test_write_dl_empty_string_return\n    formatter.write_dl(rows, highlight_terms=lambda x: \"\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+    "test_feature.py::test_write_dl_identity_return": "test_feature.py:45: in test_write_dl_identity_return\n    formatter.write_dl(rows, highlight_terms=lambda x: x)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+    "test_feature.py::test_write_dl_exception_propagation": "test_feature.py:54: in test_write_dl_exception_propagation\n    formatter.write_dl(rows, highlight_terms=lambda x: (_ for _ in ()).throw(ValueError(\"boom\")))\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+    "test_feature.py::test_write_dl_multiple_rows": "test_feature.py:60: in test_write_dl_multiple_rows\n    formatter.write_dl(rows, highlight_terms=lambda x: x.upper())\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+    "test_feature.py::test_write_dl_ansi_styling": "test_feature.py:69: in test_write_dl_ansi_styling\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"\\033[1m{x}\\033[0m\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'",
+    "test_feature.py::test_write_dl_bullet_prefix": "test_feature.py:77: in test_write_dl_bullet_prefix\n    formatter.write_dl(rows, highlight_terms=lambda x: f\"\u2022 {x}\")\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'highlight_terms'"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

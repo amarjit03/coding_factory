@@ -1,0 +1,254 @@
+{
+  "task_id": "task_01",
+  "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_01",
+  "subsystem_slug": "type_system",
+  "subsystem_name": "Type System (ParamType)",
+  "title": "Add RegexMatch ParamType for strict input validation",
+  "accepted": true,
+  "retries_used": 0,
+  "manual_fixes": 0,
+  "final_nop_reward": 0.0,
+  "final_oracle_reward": 1.0,
+  "f2p_count": 8,
+  "p2p_count": 2434,
+  "audit": {
+    "leakage": {
+      "passed": true,
+      "violations": []
+    },
+    "items": [
+      {
+        "test_name": "test_regex_match_basic_success",
+        "justified": true,
+        "spec_quote": "The convert method attempts to match the input against the provided pattern.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_regex_match_basic_failure",
+        "justified": true,
+        "spec_quote": "If the input does not match the pattern, the method raises click.BadParameter.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_regex_match_custom_message",
+        "justified": true,
+        "spec_quote": "If provided, the string may contain a {value} placeholder, which will be replaced by the actual input provided by the user.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_regex_match_case_insensitive",
+        "justified": true,
+        "spec_quote": "If case_sensitive is False, the re.IGNORECASE flag is applied to the regex matching process.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_regex_match_precompiled_pattern",
+        "justified": true,
+        "spec_quote": "pattern: A string representing the regex pattern or a pre-compiled re.Pattern object.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_regex_match_fullmatch_enforcement",
+        "justified": true,
+        "spec_quote": "The implementation uses re.fullmatch. If a user provides a pattern that only matches a portion of the string... the validation will fail",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_regex_match_empty_input",
+        "justified": true,
+        "spec_quote": "If the input string is empty and the regex pattern does not explicitly allow empty strings... validation will fail and raise click.BadParameter.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_regex_match_cli_integration",
+        "justified": true,
+        "spec_quote": "If message is None, it defaults to 'Invalid format'.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      }
+    ],
+    "total_tests": 8,
+    "justified_tests": 8,
+    "passed": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "nop_result": {
+        "agent": "nop",
+        "command": [
+          "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+          "run",
+          "-p",
+          "/home/amarjit-singh/coding_factory/tasks/task_01",
+          "-a",
+          "nop",
+          "-k",
+          "1",
+          "-o",
+          "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop",
+          "--no-delete",
+          "-y"
+        ],
+        "exit_code": 0,
+        "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop",
+        "reward": 0.0,
+        "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56-46/task_01__CDx49Ts",
+        "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56-46/task_01__CDx49Ts/verifier/reward.txt",
+        "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56-46/task_01__CDx49Ts/verifier/details.json",
+        "f2p_passed": [],
+        "f2p_failed": [
+          "test_feature.py::test_regex_match_basic_success",
+          "test_feature.py::test_regex_match_basic_failure",
+          "test_feature.py::test_regex_match_custom_message",
+          "test_feature.py::test_regex_match_case_insensitive",
+          "test_feature.py::test_regex_match_precompiled_pattern",
+          "test_feature.py::test_regex_match_fullmatch_enforcement",
+          "test_feature.py::test_regex_match_empty_input",
+          "test_feature.py::test_regex_match_cli_integration"
+        ],
+        "p2p_failed": [],
+        "failure_excerpt": "[F2P FAIL] COLLECT::test_feature.py\nImportError while importing test module '/tests/test_feature.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_feature.py:4: in <module>\n    from click.types import RegexMatch\nE   ImportError: cannot import name 'RegexMatch' from 'click.types' (/app/src/click/types.py)",
+        "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:27 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 27s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56\n-46/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_01/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_01/nop/2026-12-03__02-56\n-46`\n\n",
+        "stderr_tail": "",
+        "duration_sec": 35.67
+      },
+      "oracle_result": {
+        "agent": "oracle",
+        "command": [
+          "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+          "run",
+          "-p",
+          "/home/amarjit-singh/coding_factory/tasks/task_01",
+          "-a",
+          "oracle",
+          "-k",
+          "1",
+          "-o",
+          "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle",
+          "--no-delete",
+          "-y"
+        ],
+        "exit_code": 0,
+        "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle",
+        "reward": 1.0,
+        "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02-57-21/task_01__WtpjW7k",
+        "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02-57-21/task_01__WtpjW7k/verifier/reward.txt",
+        "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02-57-21/task_01__WtpjW7k/verifier/details.json",
+        "f2p_passed": [
+          "test_feature.py::test_regex_match_basic_success",
+          "test_feature.py::test_regex_match_basic_failure",
+          "test_feature.py::test_regex_match_custom_message",
+          "test_feature.py::test_regex_match_case_insensitive",
+          "test_feature.py::test_regex_match_precompiled_pattern",
+          "test_feature.py::test_regex_match_fullmatch_enforcement",
+          "test_feature.py::test_regex_match_empty_input",
+          "test_feature.py::test_regex_match_cli_integration"
+        ],
+        "f2p_failed": [],
+        "p2p_failed": [],
+        "failure_excerpt": "",
+        "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:27 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 27s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02\n-57-21/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_01/oracle/2026-12-03__02\n-57-21`\n\n",
+        "stderr_tail": "",
+        "duration_sec": 35.1
+      },
+      "failure_class": "NONE",
+      "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+      "duration_sec": 70.86
+    }
+  ],
+  "mutants": [
+    {
+      "task_id": "task_01",
+      "mutant_id": "task_01_m1",
+      "operator": "invert_conditional",
+      "description": "Invert conditional `if isinstance(pattern, str)` at line 346",
+      "target_file": "src/click/types.py",
+      "target_line": 346,
+      "oracle_reward": 0.125,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m1",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_01_m1_xfh0dcv9/task_01",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m1/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 35.53
+    },
+    {
+      "task_id": "task_01",
+      "mutant_id": "task_01_m2",
+      "operator": "flip_comparison",
+      "description": "Flip comparison operator `Is` at line 359",
+      "target_file": "src/click/types.py",
+      "target_line": 359,
+      "oracle_reward": 0.0,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m2",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_01_m2_l2viqymu/task_01",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m2/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 33.67
+    },
+    {
+      "task_id": "task_01",
+      "mutant_id": "task_01_m3",
+      "operator": "corrupt_return",
+      "description": "Corrupt return value to `None` at line 366",
+      "target_file": "src/click/types.py",
+      "target_line": 366,
+      "oracle_reward": 0.5,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m3",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_01_m3_immlt_qc/task_01",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m3/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 34.5
+    }
+  ],
+  "modified_files": [
+    "src/click/types.py"
+  ],
+  "modified_symbols": [
+    "src/click/types.py::RegexMatch.__init__",
+    "src/click/types.py::RegexMatch.convert"
+  ]
+}

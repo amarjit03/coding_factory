@@ -1,0 +1,30 @@
+{
+  "reward": 0.6666666666666666,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 9,
+  "f2p_passed_count": 6,
+  "f2p_passed": [
+    "test_feature.py::test_completion_item_group_attribute_assignment",
+    "test_feature.py::test_completion_item_group_default_is_none_explicitly",
+    "test_feature.py::test_completion_item_empty_string_group_is_valid",
+    "test_feature.py::test_completion_item_group_preserves_special_characters",
+    "test_feature.py::test_completion_item_group_none_explicitly_passed",
+    "test_feature.py::test_completion_item_group_mixed_with_other_kwargs"
+  ],
+  "f2p_failed": [
+    "test_feature.py::test_completion_item_signature_includes_group",
+    "test_feature.py::test_completion_item_group_as_positional_arg",
+    "test_feature.py::test_completion_item_group_is_not_in_kwargs"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_completion_item_signature_includes_group": "test_feature.py:8: in test_completion_item_signature_includes_group\n    assert 'group' in sig.parameters, \"CompletionItem.__init__ must include 'group' parameter\"\nE   AssertionError: CompletionItem.__init__ must include 'group' parameter\nE   assert 'group' in mappingproxy(OrderedDict({'self': <Parameter \"self\">, 'value': <Parameter \"value: '_ValueT_co'\">, 'type': <Parameter \"type: 'str' = 'plain'\">, 'help': <Parameter \"help: 'str | None' = None\">, 'kwargs': <Parameter \"**kwargs: 't.Any'\">}))\nE    +  where mappingproxy(OrderedDict({'self': <Parameter \"self\">, 'value': <Parameter \"value: '_ValueT_co'\">, 'type': <Parameter \"type: 'str' = 'plain'\">, 'help': <Parameter \"help: 'str | None' = None\">, 'kwargs': <Parameter \"**kwargs: 't.Any'\">})) = <Signature (self, value: '_ValueT_co', type: 'str' = 'plain', help: 'str | None' = None, **kwargs: 't.Any') -> 'None'>.parameters",
+    "test_feature.py::test_completion_item_group_as_positional_arg": "test_feature.py:38: in test_completion_item_group_as_positional_arg\n    item = CompletionItem(\"val\", \"plain\", \"help_text\", \"my_group\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: CompletionItem.__init__() takes from 2 to 4 positional arguments but 5 were given",
+    "test_feature.py::test_completion_item_group_is_not_in_kwargs": "test_feature.py:59: in test_completion_item_group_is_not_in_kwargs\n    assert \"group\" not in item.__dict__.get(\"kwargs\", {}), \"Group should be an attribute, not just in kwargs\"\n                          ^^^^^^^^^^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'get'"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

@@ -1,0 +1,9 @@
+{
+    "job_name": "2026-12-03__02-58-32",
+    "jobs_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m2/harbor_oracle",
+    "tasks": [
+        {
+            "path": "/tmp/factory_mut_task_01_m2_l2viqymu/task_01"
+        }
+    ]
+}

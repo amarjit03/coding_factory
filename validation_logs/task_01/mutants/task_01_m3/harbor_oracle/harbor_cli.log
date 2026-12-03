@@ -1,0 +1,35 @@
+$ /home/amarjit-singh/coding_factory/.venv/bin/harbor run -p /tmp/factory_mut_task_01_m3_immlt_qc/task_01 -a oracle -k 1 -o /home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m3/harbor_oracle --delete -y
+exit_code=0
+duration_sec=34.49
+
+=== STDOUT ===
+  1/1 Mean: 0.500 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:27 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.500 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.5    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 27s
+Results written to 
+/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m3/ha
+rbor_oracle/2026-12-03__02-59-06/result.json
+Inspect results by running `harbor view 
+/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m3/ha
+rbor_oracle`
+Share results by running `harbor upload 
+/home/amarjit-singh/coding_factory/validation_logs/task_01/mutants/task_01_m3/ha
+rbor_oracle/2026-12-03__02-59-06`
+
+
+
+=== STDERR ===
+

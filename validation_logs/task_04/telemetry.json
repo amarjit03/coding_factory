@@ -1,0 +1,253 @@
+{
+  "task_id": "task_04",
+  "task_dir": "/home/amarjit-singh/coding_factory/tasks/task_04",
+  "subsystem_slug": "parameter_decorators",
+  "subsystem_name": "Parameter & Command Decorators",
+  "title": "Introduce @pass_env_var to inject environment variables into command callbacks",
+  "accepted": true,
+  "retries_used": 0,
+  "manual_fixes": 0,
+  "final_nop_reward": 0.0,
+  "final_oracle_reward": 1.0,
+  "f2p_count": 8,
+  "p2p_count": 2434,
+  "audit": {
+    "leakage": {
+      "passed": true,
+      "violations": []
+    },
+    "items": [
+      {
+        "test_name": "test_pass_env_var_injection",
+        "justified": true,
+        "spec_quote": "The retrieved value is passed as a keyword argument to the decorated function. The argument name in the function signature must match the var_name provided to the decorator.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_pass_env_var_missing_raises_usage_error",
+        "justified": true,
+        "spec_quote": "If the environment variable is missing and default is None, the decorator raises click.UsageError.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_pass_env_var_with_default",
+        "justified": true,
+        "spec_quote": "If the environment variable is missing and a default is provided, the default value is injected.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_pass_env_var_empty_string_is_valid",
+        "justified": true,
+        "spec_quote": "An environment variable set to an empty string (\"\") is treated as a valid value and is injected as such; it is not considered \"missing.\"",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_pass_env_var_show_default_in_help",
+        "justified": true,
+        "spec_quote": "If True, the default value is included in the command's help text.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_pass_env_var_precedence_over_args",
+        "justified": true,
+        "spec_quote": "If the decorated function already defines a parameter with the same name as var_name, the value injected by @pass_env_var will take precedence.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_pass_env_var_multiple_decorators",
+        "justified": true,
+        "spec_quote": "The @pass_env_var decorator provides a mechanism to inject environment variables directly into a Click command callback.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      },
+      {
+        "test_name": "test_pass_env_var_with_context",
+        "justified": true,
+        "spec_quote": "Existing decorators (@pass_context, @pass_obj, etc.) remain fully functional and unchanged.",
+        "quote_verified_in_spec": true,
+        "issue": ""
+      }
+    ],
+    "total_tests": 8,
+    "justified_tests": 8,
+    "passed": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "nop_result": {
+        "agent": "nop",
+        "command": [
+          "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+          "run",
+          "-p",
+          "/home/amarjit-singh/coding_factory/tasks/task_04",
+          "-a",
+          "nop",
+          "-k",
+          "1",
+          "-o",
+          "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop",
+          "--no-delete",
+          "-y"
+        ],
+        "exit_code": 0,
+        "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop",
+        "reward": 0.0,
+        "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29-15/task_04__cWAAsZv",
+        "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29-15/task_04__cWAAsZv/verifier/reward.txt",
+        "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29-15/task_04__cWAAsZv/verifier/details.json",
+        "f2p_passed": [],
+        "f2p_failed": [
+          "test_feature.py::test_pass_env_var_injection",
+          "test_feature.py::test_pass_env_var_missing_raises_usage_error",
+          "test_feature.py::test_pass_env_var_with_default",
+          "test_feature.py::test_pass_env_var_empty_string_is_valid",
+          "test_feature.py::test_pass_env_var_show_default_in_help",
+          "test_feature.py::test_pass_env_var_precedence_over_args",
+          "test_feature.py::test_pass_env_var_multiple_decorators",
+          "test_feature.py::test_pass_env_var_with_context"
+        ],
+        "p2p_failed": [],
+        "failure_excerpt": "[F2P FAIL] COLLECT::test_feature.py\nImportError while importing test module '/tests/test_feature.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_feature.py:4: in <module>\n    from click.decorators import pass_env_var\nE   ImportError: cannot import name 'pass_env_var' from 'click.decorators' (/app/src/click/decorators.py)",
+        "stdout_tail": "  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:19 0:00:00\nadhoc • nop\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 0.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 0.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 19s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29\n-15/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_04/nop`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_04/nop/2026-12-03__10-29\n-15`\n\n",
+        "stderr_tail": "",
+        "duration_sec": 25.38
+      },
+      "oracle_result": {
+        "agent": "oracle",
+        "command": [
+          "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+          "run",
+          "-p",
+          "/home/amarjit-singh/coding_factory/tasks/task_04",
+          "-a",
+          "oracle",
+          "-k",
+          "1",
+          "-o",
+          "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle",
+          "--no-delete",
+          "-y"
+        ],
+        "exit_code": 0,
+        "output_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle",
+        "reward": 1.0,
+        "trial_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10-29-41/task_04__P6JdTt8",
+        "reward_file": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10-29-41/task_04__P6JdTt8/verifier/reward.txt",
+        "details_file": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10-29-41/task_04__P6JdTt8/verifier/details.json",
+        "f2p_passed": [
+          "test_feature.py::test_pass_env_var_injection",
+          "test_feature.py::test_pass_env_var_missing_raises_usage_error",
+          "test_feature.py::test_pass_env_var_with_default",
+          "test_feature.py::test_pass_env_var_empty_string_is_valid",
+          "test_feature.py::test_pass_env_var_show_default_in_help",
+          "test_feature.py::test_pass_env_var_precedence_over_args",
+          "test_feature.py::test_pass_env_var_multiple_decorators",
+          "test_feature.py::test_pass_env_var_with_context"
+        ],
+        "f2p_failed": [],
+        "p2p_failed": [],
+        "failure_excerpt": "",
+        "stdout_tail": "  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:20 0:00:00\nadhoc • oracle\n┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓\n┃ Trials ┃ Exceptions ┃  Mean ┃\n┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩\n│      1 │          0 │ 1.000 │\n└────────┴────────────┴───────┘\n\n┏━━━━━━━━┳━━━━━━━┓\n┃ Reward ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 1.0    │     1 │\n└────────┴───────┘\n\nJob Info\nTotal runtime: 20s\nResults written to \n/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10\n-29-41/result.json\nInspect results by running `harbor view \n/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle`\nShare results by running `harbor upload \n/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10\n-29-41`\n\n",
+        "stderr_tail": "",
+        "duration_sec": 25.87
+      },
+      "failure_class": "NONE",
+      "repair_action": "Accepted (nop=0.0, oracle=1.0)",
+      "duration_sec": 51.27
+    }
+  ],
+  "mutants": [
+    {
+      "task_id": "task_04",
+      "mutant_id": "task_04_m1",
+      "operator": "remove_validation_guard",
+      "description": "Disable validation guard raising exception at line 647",
+      "target_file": "src/click/decorators.py",
+      "target_line": 647,
+      "oracle_reward": 0.875,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m1",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_04_m1_x11v4iyj/task_04",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m1/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 30.3
+    },
+    {
+      "task_id": "task_04",
+      "mutant_id": "task_04_m2",
+      "operator": "invert_conditional",
+      "description": "Invert conditional `if value is None` at line 646",
+      "target_file": "src/click/decorators.py",
+      "target_line": 646,
+      "oracle_reward": 0.125,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m2",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_04_m2_4bazyl8f/task_04",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m2/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 26.52
+    },
+    {
+      "task_id": "task_04",
+      "mutant_id": "task_04_m3",
+      "operator": "corrupt_return",
+      "description": "Corrupt return value to `None` at line 652",
+      "target_file": "src/click/decorators.py",
+      "target_line": 652,
+      "oracle_reward": 0.25,
+      "status": "KILLED",
+      "log_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m3",
+      "command": [
+        "/home/amarjit-singh/coding_factory/.venv/bin/harbor",
+        "run",
+        "-p",
+        "/tmp/factory_mut_task_04_m3_nhawolqm/task_04",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/amarjit-singh/coding_factory/validation_logs/task_04/mutants/task_04_m3/harbor_oracle",
+        "--delete",
+        "-y"
+      ],
+      "duration_sec": 26.39
+    }
+  ],
+  "modified_files": [
+    "src/click/decorators.py"
+  ],
+  "modified_symbols": [
+    "src/click/decorators.py::pass_env_var"
+  ]
+}

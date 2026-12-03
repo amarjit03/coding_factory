@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/attempt_3_nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/amarjit-singh/coding_factory/tasks/task_03"
+        }
+    ]
+}

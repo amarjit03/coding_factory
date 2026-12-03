@@ -1,0 +1,34 @@
+$ /home/amarjit-singh/coding_factory/.venv/bin/harbor run -p /home/amarjit-singh/coding_factory/tasks/task_04 -a nop -k 1 -o /home/amarjit-singh/coding_factory/validation_logs/task_04/attempt_4_nop --no-delete -y
+exit_code=0
+duration_sec=25.1
+
+=== STDOUT ===
+  1/1 Mean: 0.667 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:20 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.667 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━━━┳━━━━━━━┓
+┃ Reward   ┃ Count ┃
+┡━━━━━━━━━━╇━━━━━━━┩
+│ 0.666667 │     1 │
+└──────────┴───────┘
+
+Job Info
+Total runtime: 20s
+Results written to 
+/home/amarjit-singh/coding_factory/validation_logs/task_04/attempt_4_nop/2026-12
+-03__10-26-09/result.json
+Inspect results by running `harbor view 
+/home/amarjit-singh/coding_factory/validation_logs/task_04/attempt_4_nop`
+Share results by running `harbor upload 
+/home/amarjit-singh/coding_factory/validation_logs/task_04/attempt_4_nop/2026-12
+-03__10-26-09`
+
+
+
+=== STDERR ===
+

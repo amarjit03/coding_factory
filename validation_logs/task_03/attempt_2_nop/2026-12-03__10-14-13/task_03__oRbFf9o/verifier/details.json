@@ -1,0 +1,33 @@
+{
+  "reward": 0.125,
+  "f2p_rc": 1,
+  "p2p_rc": 0,
+  "f2p_total": 8,
+  "f2p_passed_count": 1,
+  "f2p_passed": [
+    "test_feature.py::test_context_meta_type_validation"
+  ],
+  "f2p_failed": [
+    "test_feature.py::test_context_meta_basic_injection",
+    "test_feature.py::test_context_meta_precedence_over_parent",
+    "test_feature.py::test_context_meta_immutability",
+    "test_feature.py::test_context_meta_empty_input",
+    "test_feature.py::test_context_meta_multiple_keys",
+    "test_feature.py::test_context_meta_deep_copy_behavior",
+    "test_feature.py::test_context_meta_with_existing_context_settings"
+  ],
+  "f2p_tracebacks": {
+    "test_feature.py::test_context_meta_basic_injection": "test_feature.py:7: in test_context_meta_basic_injection\n    @click.command(context_meta={\"key\": \"value\"})\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'context_meta'",
+    "test_feature.py::test_context_meta_precedence_over_parent": "test_feature.py:30: in test_context_meta_precedence_over_parent\n    @cli.command(context_meta={\"role\": \"guest\"})\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/core.py:1853: in decorator\n    cmd: Command = command(*args, **kwargs)(f)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'context_meta'",
+    "test_feature.py::test_context_meta_immutability": "test_feature.py:43: in test_context_meta_immutability\n    cmd = click.Command(\"test\", context_meta=meta, callback=lambda: None)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'context_meta'",
+    "test_feature.py::test_context_meta_empty_input": "test_feature.py:58: in test_context_meta_empty_input\n    cmd = click.Command(\"test\", context_meta={})\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'context_meta'",
+    "test_feature.py::test_context_meta_multiple_keys": "test_feature.py:68: in test_context_meta_multiple_keys\n    @click.command(context_meta={\"a\": 1, \"b\": 2})\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/app/src/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'context_meta'",
+    "test_feature.py::test_context_meta_deep_copy_behavior": "test_feature.py:80: in test_context_meta_deep_copy_behavior\n    cmd = click.Command(\"test\", context_meta=nested, callback=lambda: None)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'context_meta'",
+    "test_feature.py::test_context_meta_with_existing_context_settings": "test_feature.py:94: in test_context_meta_with_existing_context_settings\n    @click.command(\n/app/src/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'context_meta'"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

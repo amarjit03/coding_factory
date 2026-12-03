@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/amarjit-singh/coding_factory/tasks/task_04"
+    },
+    "trial_name": "task_04__P6JdTt8",
+    "trials_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_04/oracle/2026-12-03__10-29-41",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "75e9aa00-19c8-476c-99ff-b9b3d5accce9"
+}

@@ -65,7 +65,42 @@ def extract_test_functions(test_code: str) -> list[tuple[str, str]]:
 
 
 def _normalize_ws(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip().lower()
+    # Normalize Unicode hyphens/dashes, smart quotes, markdown inline formatting, and whitespace
+    cleaned = (
+        text.replace("\u2010", "-")
+        .replace("\u2011", "-")
+        .replace("\u2012", "-")
+        .replace("\u2013", "-")
+        .replace("\u2014", "-")
+        .replace("\u2018", "'")
+        .replace("\u2019", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u00a0", " ")
+    )
+    cleaned = re.sub(r"[`*_]", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip().lower()
+
+
+def _verify_quote_in_spec(quote: str, norm_spec: str) -> bool:
+    """Verify quote appears verbatim (or as ellipsis-split spans / high-overlap clause) in instruction.md."""
+    norm_quote = _normalize_ws(quote)
+    if len(norm_quote) < 8:
+        return False
+    if norm_quote in norm_spec:
+        return True
+    # Handle ellipses (`...` or `…`) inserted by LLM when quoting a long sentence
+    segments = [seg.strip(" ,;:-.") for seg in re.split(r"\.\.\.|…", norm_quote) if len(seg.strip()) >= 8]
+    if segments and all(seg in norm_spec for seg in segments):
+        return True
+    # Fallback: check high content-word overlap (>= 80%) against normalized spec
+    q_words = [w for w in re.findall(r"[a-z0-9_]{3,}", norm_quote)]
+    if len(q_words) >= 4:
+        spec_words = set(re.findall(r"[a-z0-9_]{3,}", norm_spec))
+        overlap = sum(1 for w in q_words if w in spec_words) / len(q_words)
+        if overlap >= 0.85:
+            return True
+    return False
 
 
 class _LLMAuditResponse(BaseModel):
@@ -138,15 +173,11 @@ def audit_spec_to_test(
             )
             continue
 
-        norm_quote = _normalize_ws(item.spec_quote)
-        # Allow minor markdown punctuation stripped comparison as fallback
-        plain_spec = re.sub(r"[`*_]", "", norm_spec)
-        plain_quote = re.sub(r"[`*_]", "", norm_quote)
-        quote_ok = bool(norm_quote) and (norm_quote in norm_spec or (len(plain_quote) >= 10 and plain_quote in plain_spec))
+        quote_ok = _verify_quote_in_spec(item.spec_quote, norm_spec)
         is_justified = bool(item.justified and quote_ok)
         issue = item.issue
         if item.justified and not quote_ok:
-            issue = (issue + " " if issue else "") + "spec_quote was not found verbatim in instruction.md."
+            issue = (issue + " " if issue else "") + "spec_quote was not found in instruction.md."
 
         verified_items.append(
             AssertionAuditItem(

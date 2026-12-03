@@ -1,0 +1,26 @@
+{
+  "reward": 0.0,
+  "f2p_rc": 2,
+  "p2p_rc": 0,
+  "f2p_total": 8,
+  "f2p_passed_count": 0,
+  "f2p_passed": [],
+  "f2p_failed": [
+    "test_feature.py::test_regex_match_basic_success",
+    "test_feature.py::test_regex_match_basic_failure",
+    "test_feature.py::test_regex_match_custom_message",
+    "test_feature.py::test_regex_match_case_insensitive",
+    "test_feature.py::test_regex_match_precompiled_pattern",
+    "test_feature.py::test_regex_match_fullmatch_enforcement",
+    "test_feature.py::test_regex_match_empty_input",
+    "test_feature.py::test_regex_match_cli_integration"
+  ],
+  "f2p_tracebacks": {
+    "COLLECT::test_feature.py": "ImportError while importing test module '/tests/test_feature.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_feature.py:4: in <module>\n    from click.types import RegexMatch\nE   ImportError: cannot import name 'RegexMatch' from 'click.types' (/app/src/click/types.py)"
+  },
+  "p2p_total": 2434,
+  "p2p_failed_count": 0,
+  "p2p_failed": [],
+  "p2p_tracebacks": {},
+  "error": null
+}

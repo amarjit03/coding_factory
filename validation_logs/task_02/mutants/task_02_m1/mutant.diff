@@ -1,0 +1,27 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..ba802b5 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -231,6 +231,7 @@ class HelpFormatter:
+         rows: cabc.Iterable[tuple[str, str]],
+         col_max: int = 30,
+         col_spacing: int = 2,
++        highlight_terms: cabc.Callable[[str], str] | None = None,
+     ) -> None:
+         """Writes a definition list into the buffer.  This is how options
+         and commands are usually formatted.
+@@ -239,8 +240,14 @@ class HelpFormatter:
+         :param col_max: the maximum width of the first column.
+         :param col_spacing: the number of spaces between the first and
+                             second column.
++        :param highlight_terms: a callable that accepts a string and returns
++                                a string to highlight the term.
+         """
+         rows = list(rows)
++
++        if (not (highlight_terms is not None)):
++            rows = [(highlight_terms(term), desc) for term, desc in rows]
++
+         widths = measure_table(rows)
+         if len(widths) != 2:
+             raise TypeError("Expected two columns for definition list")

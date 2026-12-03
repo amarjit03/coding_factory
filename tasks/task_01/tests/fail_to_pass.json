@@ -1,0 +1,10 @@
+[
+  "test_feature.py::test_regex_match_basic_success",
+  "test_feature.py::test_regex_match_basic_failure",
+  "test_feature.py::test_regex_match_custom_message",
+  "test_feature.py::test_regex_match_case_insensitive",
+  "test_feature.py::test_regex_match_precompiled_pattern",
+  "test_feature.py::test_regex_match_fullmatch_enforcement",
+  "test_feature.py::test_regex_match_empty_input",
+  "test_feature.py::test_regex_match_cli_integration"
+]

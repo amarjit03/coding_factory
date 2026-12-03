@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "factory/task-02"
+version = "1.0.0"
+description = "Add Dynamic Definition List Highlighting Support"
+authors = [{ name = "Automated Coding Task Factory" }]
+keywords = ["python", "click", "feature-development", "help_formatting"]
+
+[metadata]
+difficulty = "medium"
+category = "feature-development"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+subsystem = "help_formatting"
+
+[verifier]
+timeout_sec = 240.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

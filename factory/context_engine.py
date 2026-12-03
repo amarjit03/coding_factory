@@ -650,6 +650,13 @@ class ContextEngine:
             if not want_whole_class and not want_methods:
                 continue
 
+            # If a target class is compact (<= 220 lines, e.g. Choice, HelpFormatter, IntRange,
+            # CompletionItem, CliRunner), include ALL its methods verbatim so search-replace edits
+            # can reach helper methods (to_info_dict, get_metavar, get_invalid_choice_message, etc.).
+            cls_line_span = cls.end_line - cls.start_line + 1
+            if cls_line_span <= 220:
+                want_whole_class = True
+
             # Class header lines up to first method (docstring + class attributes)
             first_method_line = min((m.start_line for m in cls.methods), default=cls.end_line + 1)
             cls_header_end = min(cls.end_line, first_method_line - 1)
@@ -722,6 +729,20 @@ class ContextEngine:
                         section="dynamic",
                     )
                 )
+
+        # 4) Always include the exact last 12 lines of the file so new classes/helpers can be cleanly appended
+        if len(raw_lines) > 15:
+            tail_start = max(1, len(raw_lines) - 11)
+            tail_text = fmt_span(tail_start, len(raw_lines))
+            sections.append(
+                PromptChunk(
+                    name="file_tail",
+                    content=f"# End of {rel_path} (last 12 verbatim lines — safe anchor for appending new classes/functions):\n{tail_text}",
+                    priority=35,
+                    pinned=False,
+                    section="dynamic",
+                )
+            )
 
         packed = self.budgeter.pack(sections, max_tokens=max_tokens)
         sliced_tokens = packed.used_tokens

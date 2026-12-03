@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/home/amarjit-singh/coding_factory/validation_logs/task_03/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/home/amarjit-singh/coding_factory/tasks/task_03"
+        }
+    ]
+}
