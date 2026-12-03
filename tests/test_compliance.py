@@ -71,16 +71,19 @@ def test_doctor_and_compliance_audit_pass_on_workspace() -> None:
 def test_validation_report_uses_portable_paths_and_documents_failure_cases() -> None:
     summary_path = WORKSPACE / "validation_logs" / "factory_summary.json"
     summary = FactoryRunSummary.model_validate_json(summary_path.read_text(encoding="utf-8"))
-    md = render_validation_report(
-        summary,
-        base_dir=WORKSPACE,
-        logs_dir=WORKSPACE / "validation_logs",
-    )
-    assert str(WORKSPACE) not in md
-    assert "harbor run -p tasks/task_01 -a nop" in md
-    assert "Failure Cases, Automated Recovery & Manual Fixes" in md
-    assert "Manual Fixes to Generated Task Packages:" in md
-    assert "BSD-3-Clause" in md
+    for sim_base in (WORKSPACE, Path("/home/runner/work/coding_factory/coding_factory")):
+        md = render_validation_report(
+            summary,
+            base_dir=sim_base,
+            logs_dir=WORKSPACE / "validation_logs",
+        )
+        assert str(sim_base) not in md
+        assert "/home/amarjit-singh/" not in md
+        assert "harbor run -p tasks/task_01 -a nop" in md
+        assert "logs: `validation_logs/task_01/nop`" in md
+        assert "Failure Cases, Automated Recovery & Manual Fixes" in md
+        assert "Manual Fixes to Generated Task Packages:" in md
+        assert "BSD-3-Clause" in md
 
 
 def test_gemini_uses_header_not_url_query_key() -> None:

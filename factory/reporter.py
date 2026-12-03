@@ -14,16 +14,24 @@ def _fmt_reward(val: float | None) -> str:
 
 
 def _portable_path(raw: str, base_dir: Path | None) -> str:
-    """Convert machine-specific absolute paths under `base_dir` to portable repo-relative paths."""
+    """Convert machine-specific absolute paths to portable repo-relative paths across hosts."""
     if not raw:
         return raw
-    if base_dir is None:
-        return raw
-    try:
-        resolved = Path(raw).resolve()
-        return str(resolved.relative_to(base_dir.resolve()))
-    except (ValueError, OSError):
-        return raw
+    if base_dir is not None:
+        try:
+            resolved = Path(raw).resolve()
+            return str(resolved.relative_to(base_dir.resolve()))
+        except (ValueError, OSError):
+            pass
+    norm = raw.replace("\\", "/")
+    for anchor in ("/tasks/", "/validation_logs/", "/.cache/"):
+        idx = norm.rfind(anchor)
+        if idx != -1:
+            return norm[idx + 1 :]
+    for suffix in ("/tasks", "/validation_logs", "/.cache"):
+        if norm.endswith(suffix):
+            return suffix.lstrip("/")
+    return raw
 
 
 def _portable_command(cmd: list[str], base_dir: Path | None) -> str:
@@ -32,9 +40,9 @@ def _portable_command(cmd: list[str], base_dir: Path | None) -> str:
         return ""
     out: list[str] = []
     for idx, tok in enumerate(cmd):
-        if idx == 0 and tok.endswith("/harbor"):
+        if idx == 0 and (tok.endswith("/harbor") or tok.endswith("\\harbor.exe")):
             out.append("harbor")
-        elif base_dir is not None and tok.startswith("/"):
+        elif tok.startswith("/") or (len(tok) > 2 and tok[1] == ":"):
             out.append(_portable_path(tok, base_dir))
         else:
             out.append(tok)
